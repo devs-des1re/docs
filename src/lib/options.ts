@@ -50,6 +50,7 @@ export const defaultLabels: Labels = {
   feedbackNo: "No, this page was not helpful",
   previous: "Previous",
   next: "Next",
+  announcement: "Announcement",
   dismiss: "Dismiss",
   notFoundTitle: "Page not found",
   notFoundText: "This page does not exist, or it has moved.",

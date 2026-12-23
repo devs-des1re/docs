@@ -8,13 +8,14 @@ import Toc from "./components/blocks/Toc";
 import TocMenu from "./components/blocks/TocMenu";
 import VersionBanner from "./components/blocks/VersionBanner";
 import CopyPage from "./components/ui/CopyPage";
+import ScrollFocus from "./components/ui/ScrollFocus";
 import {
   currentVersionUrl,
   docsBase,
   hasCurrentVersion,
   isOldVersion,
 } from "./lib/docs-links";
-import { fontUrl, prePaint } from "./lib/head";
+import { fontHost, fontUrl, prePaint } from "./lib/head";
 import { absoluteUrl, breadcrumbData } from "./lib/structured-data";
 import type { LayoutProps, ResolvedOptions } from "./types";
 
@@ -65,6 +66,7 @@ export default function Layout(props: LayoutProps) {
   const storageKey = props.colorMode?.storageKey || "theme";
   const defaultMode = props.colorMode?.default || "system";
   const font = fontUrl(options.fonts);
+  const host = fontHost(options.fonts);
   const script = prePaint(storageKey, defaultMode, options.announcement);
   const showCopy = !isHero && options.copyPage !== false;
 
@@ -85,6 +87,7 @@ export default function Layout(props: LayoutProps) {
           />
         )}
         {crumbData && <script type="application/ld+json">{crumbData}</script>}
+        {host && <link rel="preconnect" href={host} crossOrigin="anonymous" />}
         {font && <link rel="stylesheet" href={font} />}
         {options.css && <style>{options.css}</style>}
         <script data-krate-once="docs-prepaint">{script}</script>
@@ -106,9 +109,9 @@ export default function Layout(props: LayoutProps) {
       >
         <div class={showSidebar ? "docs-body" : "docs-body docs-body-wide"}>
           {showSidebar && (
-            <aside class="docs-side">
+            <div class="docs-side">
               <Sidebar items={props.sidebarItems} labels={labels} />
-            </aside>
+            </div>
           )}
 
           <main class="docs-main" id="content">
@@ -165,6 +168,7 @@ export default function Layout(props: LayoutProps) {
               />
             )}
             <div class="docs-content">{props.children}</div>
+            <ScrollFocus />
             <PageFooter
               title={props.pageTitle}
               editUrl={props.editUrl}

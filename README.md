@@ -224,6 +224,7 @@ A language uses the main options for anything it leaves out. Links to pages are 
 | `feedbackNo`     | No, this page was not helpful                             | Thumbs down button                                |
 | `previous`       | Previous                                                  | Previous page card                                |
 | `next`           | Next                                                      | Next page card                                    |
+| `announcement`   | Announcement                                              | Screen reader name of the announcement            |
 | `dismiss`        | Dismiss                                                   | Button that hides the announcement                |
 | `notFoundTitle`  | Page not found                                            | 404 page title                                    |
 | `notFoundText`   | This page does not exist, or it has moved.                | 404 page text                                     |

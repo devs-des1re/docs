@@ -1,6 +1,6 @@
 import { LinkButton } from "@krate/components";
 import Shell from "./components/blocks/Shell";
-import { fontUrl, prePaint } from "./lib/head";
+import { fontHost, fontUrl, prePaint } from "./lib/head";
 import type { Site } from "./types";
 
 type NotFoundProps = {
@@ -17,6 +17,7 @@ export default function NotFound({ site, locale, title, text }: NotFoundProps) {
   );
   const options = site.theme.locales?.[locale || ""] || site.theme;
   const font = fontUrl(options.fonts);
+  const host = fontHost(options.fonts);
   const script = prePaint("theme", defaultMode, options.announcement);
 
   return (
@@ -27,6 +28,7 @@ export default function NotFound({ site, locale, title, text }: NotFoundProps) {
             .replace("{page}", title || options.labels.notFoundTitle)
             .replace("{site}", site.title)}
         </title>
+        {host && <link rel="preconnect" href={host} crossOrigin="anonymous" />}
         {font && <link rel="stylesheet" href={font} />}
         {options.css && <style>{options.css}</style>}
         <script data-krate-once="docs-prepaint">{script}</script>

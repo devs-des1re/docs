@@ -1,7 +1,7 @@
 import Features from "./components/blocks/Features";
 import HeroBlock from "./components/blocks/HeroBlock";
 import Shell from "./components/blocks/Shell";
-import { fontUrl, prePaint } from "./lib/head";
+import { fontHost, fontUrl, prePaint } from "./lib/head";
 import { websiteData } from "./lib/structured-data";
 import type { Feature, Hero, Site } from "./types";
 
@@ -26,6 +26,7 @@ export default function Home({
   );
   const options = site.theme.locales?.[locale || ""] || site.theme;
   const font = fontUrl(options.fonts);
+  const host = fontHost(options.fonts);
   const siteUrl = site.theme.url;
   const siteData = siteUrl
     ? websiteData(siteUrl, site.title, hero.tagline)
@@ -38,6 +39,7 @@ export default function Home({
         <title>{site.title}</title>
         {hero.tagline && <meta name="description" content={hero.tagline} />}
         {siteData && <script type="application/ld+json">{siteData}</script>}
+        {host && <link rel="preconnect" href={host} crossOrigin="anonymous" />}
         {font && <link rel="stylesheet" href={font} />}
         {options.css && <style>{options.css}</style>}
         <script data-krate-once="docs-prepaint">{script}</script>

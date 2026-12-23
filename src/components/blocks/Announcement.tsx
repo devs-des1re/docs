@@ -6,6 +6,7 @@ type AnnouncementProps = {
   link?: string;
   linkText?: string;
   dismissible: boolean;
+  label: string;
   dismissLabel: string;
 };
 
@@ -15,7 +16,11 @@ export default function Announcement(props: AnnouncementProps) {
   });
 
   return (
-    <aside class="docs-announcement" data-pagefind-ignore>
+    <aside
+      class="docs-announcement"
+      aria-label={props.label}
+      data-pagefind-ignore
+    >
       <p>
         {props.link && !props.linkText ? (
           <Link href={props.link}>{props.text}</Link>

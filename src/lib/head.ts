@@ -8,6 +8,10 @@ export function fontUrl(fonts?: Fonts) {
   return fonts?.url === undefined ? SATOSHI : fonts.url;
 }
 
+export function fontHost(fonts?: Fonts) {
+  return fonts?.url === undefined ? "https://cdn.fontshare.com" : "";
+}
+
 function announcementScript(announcement?: Announcement) {
   if (!announcement?.dismissible) return "";
   const text = JSON.stringify(announcement.text).replace(/</g, "\\u003c");

@@ -105,6 +105,7 @@ export type Labels = {
   feedbackNo: string;
   previous: string;
   next: string;
+  announcement: string;
   dismiss: string;
   notFoundTitle: string;
   notFoundText: string;

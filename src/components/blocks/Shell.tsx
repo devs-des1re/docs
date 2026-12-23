@@ -1,7 +1,7 @@
 import type { ColorMode } from "../../lib/color-mode";
 import { navHref } from "../../lib/docs-links";
 import type { LayoutProps, ResolvedOptions, SocialLink } from "../../types";
-import MenuDismiss from "../ui/MenuDismiss";
+import MenuBehavior from "../ui/MenuBehavior";
 import Announcement from "./Announcement";
 import Navbar from "./Navbar";
 import SiteFooter from "./SiteFooter";
@@ -47,6 +47,7 @@ export default function Shell(props: ShellProps) {
           link={newsLink}
           linkText={options.announcement.linkText}
           dismissible={options.announcement.dismissible === true}
+          label={options.labels.announcement}
           dismissLabel={options.labels.dismiss}
         />
       )}
@@ -85,7 +86,7 @@ export default function Shell(props: ShellProps) {
       {options.spotlight !== false && (
         <div class="docs-light" aria-hidden="true" />
       )}
-      <MenuDismiss />
+      <MenuBehavior />
     </div>
   );
 }
