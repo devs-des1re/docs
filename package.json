@@ -23,7 +23,9 @@
     ".": "./src/index.ts",
     "./layout": "./src/layout.tsx",
     "./globals.css": "./src/styles/globals.css",
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./home": "./src/home.tsx",
+    "./not-found": "./src/not-found.tsx"
   },
   "files": [
     "src"
@@ -43,6 +45,7 @@
     "test": "vitest run"
   },
   "dependencies": {
+    "@krate/base-docs-theme": "^0.6.0",
     "@krate/plugin": "^0.6.0"
   },
   "devDependencies": {
@@ -54,6 +57,7 @@
     "@types/node": "^26.6.12",
     "eslint": "^10.17.0",
     "eslint-config-prettier": "^10.2.0",
+    "happy-dom": "^21.0.4",
     "prettier": "^3.10.3",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.77.0",

@@ -1,3 +1,4 @@
+import { DocsSearch } from "@krate/base-docs-theme/search";
 import { Sheet } from "@krate/components";
 import { activeLink } from "../../lib/active-link";
 import type { ColorMode } from "../../lib/color-mode";
@@ -16,6 +17,9 @@ type NavbarProps = {
   sidebar: LayoutProps["sidebarItems"];
   storageKey: string;
   defaultMode: ColorMode;
+  showSearch: boolean;
+  search?: LayoutProps["search"];
+  docsUrl: string;
 };
 
 export default function Navbar(props: NavbarProps) {
@@ -63,6 +67,13 @@ export default function Navbar(props: NavbarProps) {
         </nav>
 
         <div class="docs-navbar-actions">
+          {props.showSearch && (
+            <DocsSearch
+              placeholder={props.search?.placeholder || "Search"}
+              hotkey={props.search?.hotkey}
+              docsUrl={props.docsUrl}
+            />
+          )}
           <div class="docs-navbar-socials">
             <SocialLinks links={props.socials} />
           </div>
@@ -97,7 +108,7 @@ export default function Navbar(props: NavbarProps) {
             ))}
           </nav>
         )}
-        <Sidebar items={props.sidebar} />
+        {props.sidebar.length > 0 && <Sidebar items={props.sidebar} />}
         <div class="docs-drawer-socials">
           <SocialLinks links={props.socials} />
         </div>
