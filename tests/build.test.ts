@@ -17,15 +17,23 @@ describe("built playground", () => {
   });
 
   it("renders nav links from the theme options", () => {
-    expect(page("")).toContain("https://github.com/devs-des1re/docs");
+    expect(page("")).toMatch(/docs-navbar-link[^>]*>Writing</);
   });
 
   it("lists nested pages and marks the current one", () => {
     const html = page("guides/writing/");
     const current = html.match(/<a[^>]*aria-current="?page"?[^>]*>/g) ?? [];
 
-    expect(current).toHaveLength(1);
-    expect(current[0]).toContain("/docs/guides/writing");
+    expect(current).toHaveLength(2);
+    for (const link of current) {
+      expect(link).toContain("/docs/guides/writing");
+    }
+  });
+
+  it("marks the nav link for the current section", () => {
+    expect(page("guides/writing/")).toMatch(
+      /docs-navbar-link"?[^>]*data-active[^>]*>Writing</,
+    );
   });
 
   it("links to the next page", () => {
