@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { globSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
 const page = (path: string) =>
@@ -38,5 +38,34 @@ describe("built playground", () => {
 
   it("links to the next page", () => {
     expect(page("")).toMatch(/rel="?next"?/);
+  });
+
+  it("shows the edit link and last updated date", () => {
+    const html = page("getting-started/");
+
+    expect(html).toContain(
+      "/edit/dev/playground/src/content/docs/getting-started.md",
+    );
+    expect(html).toMatch(/Last updated[\s\S]{0,80}\d{1,2} \w+ \d{4}/);
+  });
+
+  it("renders hero pages with one heading and no contents list", () => {
+    const html = page("overview/");
+
+    expect(html.match(/<h1/g)).toHaveLength(1);
+    expect(html).not.toContain("docs-toc-menu");
+  });
+
+  it("loads the font and colour mode script on every page", () => {
+    const files = globSync("playground/dist/**/*.html");
+
+    expect(files.length).toBeGreaterThan(8);
+    for (const file of files) {
+      const html = readFileSync(file, "utf8");
+
+      expect(html.match(/docs-prepaint/g), file).toHaveLength(1);
+      expect(html, file).toContain("data-platform");
+      expect(html, file).toContain("api.fontshare.com");
+    }
   });
 });
