@@ -22,7 +22,9 @@ describe("built playground", () => {
 
   it("lists nested pages and marks the current one", () => {
     const html = page("guides/writing/");
-    const current = html.match(/<a[^>]*aria-current="?page"?[^>]*>/g) ?? [];
+    const current = (
+      html.match(/<a[^>]*aria-current="?page"?[^>]*>/g) ?? []
+    ).filter((link) => link.includes("docs-sidebar-link"));
 
     expect(current).toHaveLength(2);
     for (const link of current) {
