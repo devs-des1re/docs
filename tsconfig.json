@@ -18,6 +18,8 @@
   "include": [
     "src",
     "tests",
+    "template/src",
+    "template/krate.config.ts",
     "playground/src",
     "playground/krate.config.ts",
     "playground/.krate/types",

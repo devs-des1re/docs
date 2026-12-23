@@ -1,5 +1,7 @@
 node_modules/
 dist/
+.fixtures/
 .krate/
 krate-*.d.ts
 package-lock.json
+src/lib/logger.ts
