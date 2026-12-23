@@ -78,5 +78,8 @@
     "@krate/components": "^0.6.0",
     "@krate/core": "^0.6.0",
     "@krate/runtime": "^0.6.0"
+  },
+  "engines": {
+    "node": ">=22"
   }
 }
