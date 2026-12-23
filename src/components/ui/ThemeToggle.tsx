@@ -8,6 +8,8 @@ import {
 type ThemeToggleProps = {
   storageKey: string;
   defaultMode: ColorMode;
+  lightLabel: string;
+  darkLabel: string;
 };
 
 export default function ThemeToggle(props: ThemeToggleProps) {
@@ -17,7 +19,9 @@ export default function ThemeToggle(props: ThemeToggleProps) {
     <button
       class="docs-icon-button docs-theme-toggle"
       type="button"
-      aria-label="Switch colour mode"
+      aria-label={props.darkLabel}
+      data-light-label={props.lightLabel}
+      data-dark-label={props.darkLabel}
       onClick={() => toggleColorMode(props.storageKey)}
     >
       <Icon name="mingcute:sun-fill" aria-hidden="true" />

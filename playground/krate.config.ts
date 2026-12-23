@@ -5,9 +5,9 @@ import { site } from "./src/site";
 export default defineConfig({
   entry: "src/pages/index.tsx",
   site: {
-    url: site.theme?.url,
+    url: site.url,
     name: site.title,
-    description: "A test site for the docs theme.",
+    description: site.description,
   },
   markdown: {
     gfm: true,

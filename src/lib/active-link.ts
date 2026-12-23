@@ -9,17 +9,19 @@ export function activeLink(links: NavLink[], path: string) {
   let active = "";
   let longest = 0;
 
-  for (const { link } of links) {
-    if (!link.startsWith("/") || link.startsWith("//")) continue;
+  for (const item of links) {
+    for (const { link } of [item, ...(item.items || [])]) {
+      if (!link || !link.startsWith("/") || link.startsWith("//")) continue;
 
-    const target = normalize(link);
-    const matches =
-      target === current ||
-      (target !== "/" && current.startsWith(target + "/"));
+      const target = normalize(link);
+      const matches =
+        target === current ||
+        (target !== "/" && current.startsWith(target + "/"));
 
-    if (matches && target.length > longest) {
-      active = link;
-      longest = target.length;
+      if (matches && target.length > longest) {
+        active = link;
+        longest = target.length;
+      }
     }
   }
 

@@ -16,12 +16,16 @@ import {
 } from "./lib/docs-links";
 import { fontUrl, prePaint } from "./lib/head";
 import { absoluteUrl, breadcrumbData } from "./lib/structured-data";
-import type { LayoutProps } from "./types";
+import type { LayoutProps, ResolvedOptions } from "./types";
+
+const DEFAULT_LEVELS: [number, number] = [2, 4];
 
 export default function Layout(props: LayoutProps) {
-  const options = props.options || {};
+  const theme = props.options as ResolvedOptions;
   const routeBase = props.routeBase || "/docs";
   const i18n = props.i18n;
+  const options = theme.locales?.[i18n?.locale || ""] || theme;
+  const labels = options.labels;
   const old = isOldVersion(i18n);
   const home = docsBase(routeBase, i18n);
   const samePage = hasCurrentVersion(i18n, routeBase, props.currentPath);
@@ -45,18 +49,29 @@ export default function Layout(props: LayoutProps) {
         )
       : "";
   const isHero = props.template === "hero";
-  const showToc = !isHero && !props.tocHidden && props.tocItems.length > 0;
-  const tocLabel = props.tocLabel || "On this page";
+  const levels = (options.toc && options.toc.levels) || DEFAULT_LEVELS;
+  const showToc =
+    !isHero &&
+    !props.tocHidden &&
+    options.toc !== false &&
+    props.tocItems.some(
+      (item) => item.depth >= levels[0] && item.depth <= levels[1],
+    );
+  const showSidebar = options.sidebar !== false;
+  const pageTitle = (options.titleTemplate || "{page} | {site}")
+    .replace("{page}", props.pageTitle)
+    .replace("{site}", props.siteTitle);
+  const tocLabel = props.tocLabel || labels.onThisPage;
   const storageKey = props.colorMode?.storageKey || "theme";
   const defaultMode = props.colorMode?.default || "system";
-  const font = fontUrl(options.font);
-  const script = prePaint(storageKey, defaultMode);
+  const font = fontUrl(options.fonts);
+  const script = prePaint(storageKey, defaultMode, options.announcement);
   const showCopy = !isHero && options.copyPage !== false;
 
   return (
     <>
       <Head>
-        <title>{`${props.pageTitle} | ${props.siteTitle}`}</title>
+        <title>{pageTitle}</title>
         {props.description && (
           <meta name="description" content={props.description} />
         )}
@@ -71,6 +86,7 @@ export default function Layout(props: LayoutProps) {
         )}
         {crumbData && <script type="application/ld+json">{crumbData}</script>}
         {font && <link rel="stylesheet" href={font} />}
+        {options.css && <style>{options.css}</style>}
         <script data-krate-once="docs-prepaint">{script}</script>
       </Head>
       <Shell
@@ -78,7 +94,6 @@ export default function Layout(props: LayoutProps) {
         home={home}
         path={`${routeBase}/${props.currentPath}`}
         options={options}
-        links={options.nav || []}
         routeBase={routeBase}
         i18n={i18n}
         oldVersions={oldVersions}
@@ -89,10 +104,12 @@ export default function Layout(props: LayoutProps) {
         search={props.search}
         docsUrl={`${routeBase}/`}
       >
-        <div class="docs-body">
-          <aside class="docs-side">
-            <Sidebar items={props.sidebarItems} />
-          </aside>
+        <div class={showSidebar ? "docs-body" : "docs-body docs-body-wide"}>
+          {showSidebar && (
+            <aside class="docs-side">
+              <Sidebar items={props.sidebarItems} labels={labels} />
+            </aside>
+          )}
 
           <main class="docs-main" id="content">
             {old && (
@@ -101,6 +118,7 @@ export default function Layout(props: LayoutProps) {
                 current={i18n?.currentVersion || ""}
                 url={currentVersionUrl(i18n) || `${routeBase}/`}
                 samePage={samePage}
+                labels={labels}
               />
             )}
             <div class="docs-page-head">
@@ -109,8 +127,15 @@ export default function Layout(props: LayoutProps) {
                 routeBase={routeBase}
                 base={home}
                 sidebar={props.sidebarItems}
+                label={labels.breadcrumbNav}
               />
-              {showCopy && <CopyPage />}
+              {showCopy && (
+                <CopyPage
+                  label={labels.copyPage}
+                  copied={labels.copied}
+                  failed={labels.copyFailed}
+                />
+              )}
             </div>
             {isHero && (
               <HeroBlock
@@ -132,24 +157,34 @@ export default function Layout(props: LayoutProps) {
             {!isHero && props.description && (
               <p class="docs-description">{props.description}</p>
             )}
-            {showToc && <TocMenu items={props.tocItems} label={tocLabel} />}
+            {showToc && (
+              <TocMenu
+                items={props.tocItems}
+                label={tocLabel}
+                levels={levels}
+              />
+            )}
             <div class="docs-content">{props.children}</div>
             <PageFooter
               title={props.pageTitle}
               editUrl={props.editUrl}
               lastUpdated={props.lastUpdated}
-              tags={props.tagLinks || []}
+              tags={options.tags === false ? [] : props.tagLinks || []}
               feedback={options.feedback}
+              labels={labels}
             />
             <Pagination
               prevTitle={props.prevTitle}
               prevLink={props.prevLink}
               nextTitle={props.nextTitle}
               nextLink={props.nextLink}
+              labels={labels}
             />
           </main>
 
-          {showToc && <Toc items={props.tocItems} label={tocLabel} />}
+          {showToc && (
+            <Toc items={props.tocItems} label={tocLabel} levels={levels} />
+          )}
         </div>
       </Shell>
     </>

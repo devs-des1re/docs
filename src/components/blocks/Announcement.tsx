@@ -1,0 +1,41 @@
+import { onMount } from "@krate/runtime";
+import { dismissAnnouncement, watchAnnouncement } from "../../lib/announcement";
+
+type AnnouncementProps = {
+  text: string;
+  link?: string;
+  linkText?: string;
+  dismissible: boolean;
+  dismissLabel: string;
+};
+
+export default function Announcement(props: AnnouncementProps) {
+  onMount(() => {
+    if (props.dismissible) watchAnnouncement(props.text);
+  });
+
+  return (
+    <aside class="docs-announcement" data-pagefind-ignore>
+      <p>
+        {props.link && !props.linkText ? (
+          <Link href={props.link}>{props.text}</Link>
+        ) : (
+          <span>{props.text}</span>
+        )}
+        {props.link && props.linkText && (
+          <Link href={props.link}>{props.linkText}</Link>
+        )}
+      </p>
+      {props.dismissible && (
+        <button
+          class="docs-announcement-close"
+          type="button"
+          aria-label={props.dismissLabel}
+          onClick={() => dismissAnnouncement(props.text)}
+        >
+          <Icon name="mingcute:close-line" aria-hidden="true" />
+        </button>
+      )}
+    </aside>
+  );
+}

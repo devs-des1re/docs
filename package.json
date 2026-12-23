@@ -24,12 +24,21 @@
     "./layout": "./src/layout.tsx",
     "./globals.css": "./src/styles/globals.css",
     "./package.json": "./package.json",
+    "./site": "./src/site.ts",
     "./home": "./src/home.tsx",
     "./not-found": "./src/not-found.tsx",
-    "./llms": "./src/llms.ts"
+    "./llms": "./src/llms.ts",
+    "./types": "./src/types.ts",
+    "./components/*": "./src/components/*.tsx",
+    "./lib/*": "./src/lib/*.ts"
+  },
+  "bin": {
+    "docs": "dist/cli/index.js"
   },
   "files": [
-    "src"
+    "dist",
+    "src",
+    "template"
   ],
   "publishConfig": {
     "access": "public"
@@ -43,7 +52,8 @@
     "lint:fix": "eslint . --fix",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "test": "vitest run"
+    "test": "vitest run",
+    "prepack": "tsc -p tsconfig.cli.json"
   },
   "dependencies": {
     "@krate/base-docs-theme": "^0.6.0",

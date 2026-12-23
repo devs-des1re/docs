@@ -30,12 +30,14 @@ function apply(mode: string) {
 function label() {
   const dark = document.documentElement.dataset.theme === "dark";
 
-  document.querySelectorAll(".docs-theme-toggle").forEach((button) => {
-    button.setAttribute(
-      "aria-label",
-      dark ? "Switch to light mode" : "Switch to dark mode",
-    );
-  });
+  document
+    .querySelectorAll<HTMLElement>(".docs-theme-toggle")
+    .forEach((button) => {
+      button.setAttribute(
+        "aria-label",
+        (dark ? button.dataset.lightLabel : button.dataset.darkLabel) || "",
+      );
+    });
 }
 
 export function watchColorMode(key: string, fallback: ColorMode) {

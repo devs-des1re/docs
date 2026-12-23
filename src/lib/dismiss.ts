@@ -1,12 +1,12 @@
 import { closeOverlay } from "@krate/components";
 
-export function dismissOutside(ids: string[]) {
+export function dismissOutside(selector: string) {
   const close = (event: PointerEvent) => {
-    const target = event.target as Element;
+    const inside = (event.target as Element).closest(selector);
 
-    for (const id of ids) {
-      if (document.querySelector(id) && !target.closest(id)) closeOverlay(id);
-    }
+    document.querySelectorAll(selector).forEach((menu) => {
+      if (menu !== inside) closeOverlay(menu);
+    });
   };
 
   document.addEventListener("pointerdown", close);

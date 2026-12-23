@@ -5,23 +5,30 @@ import type { Site } from "./types";
 
 type NotFoundProps = {
   site: Site;
+  locale?: string;
   title?: string;
   text?: string;
 };
 
-export default function NotFound({ site, title, text }: NotFoundProps) {
+export default function NotFound({ site, locale, title, text }: NotFoundProps) {
   const defaultMode = site.defaultTheme || "system";
   const oldVersions = (site.versions?.versions || []).filter(
     (version) => version !== site.versions?.current,
   );
-  const font = fontUrl(site.theme?.font);
-  const script = prePaint("theme", defaultMode);
+  const options = site.theme.locales?.[locale || ""] || site.theme;
+  const font = fontUrl(options.fonts);
+  const script = prePaint("theme", defaultMode, options.announcement);
 
   return (
     <>
       <Head>
-        <title>{`Page not found | ${site.title}`}</title>
+        <title>
+          {(options.titleTemplate || "{page} | {site}")
+            .replace("{page}", title || options.labels.notFoundTitle)
+            .replace("{site}", site.title)}
+        </title>
         {font && <link rel="stylesheet" href={font} />}
+        {options.css && <style>{options.css}</style>}
         <script data-krate-once="docs-prepaint">{script}</script>
       </Head>
       <Shell
@@ -29,8 +36,7 @@ export default function NotFound({ site, title, text }: NotFoundProps) {
         home="/"
         routeBase="/"
         path=""
-        options={site.theme || {}}
-        links={site.theme?.nav || []}
+        options={options}
         oldVersions={oldVersions}
         socials={site.socials || []}
         sidebar={[]}
@@ -42,10 +48,10 @@ export default function NotFound({ site, title, text }: NotFoundProps) {
           <p class="docs-not-found-code" aria-hidden="true">
             404
           </p>
-          <h1>{title || "Page not found"}</h1>
-          <p>{text || "This page does not exist, or it has moved."}</p>
+          <h1>{title || options.labels.notFoundTitle}</h1>
+          <p>{text || options.labels.notFoundText}</p>
           <LinkButton href={site.home || "/docs/"} size="lg">
-            Back to the docs
+            {options.labels.notFoundLink}
           </LinkButton>
         </main>
       </Shell>

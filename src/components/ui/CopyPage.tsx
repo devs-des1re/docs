@@ -4,8 +4,14 @@ import { toMarkdown } from "../../lib/to-markdown";
 const PARTS = ".docs-title, .docs-description, .docs-content";
 const RESET_MS = 2000;
 
-export default function CopyPage() {
-  const [label, setLabel] = createSignal("Copy page");
+type CopyPageProps = {
+  label: string;
+  copied: string;
+  failed: string;
+};
+
+export default function CopyPage(props: CopyPageProps) {
+  const [label, setLabel] = createSignal(props.label);
 
   const copy = async () => {
     const markdown = [...document.querySelectorAll(PARTS)]
@@ -19,11 +25,11 @@ export default function CopyPage() {
 
     try {
       await navigator.clipboard.writeText(markdown + "\n");
-      setLabel("Copied");
+      setLabel(props.copied);
     } catch {
-      setLabel("Copy failed");
+      setLabel(props.failed);
     }
-    setTimeout(() => setLabel("Copy page"), RESET_MS);
+    setTimeout(() => setLabel(props.label), RESET_MS);
   };
 
   return (

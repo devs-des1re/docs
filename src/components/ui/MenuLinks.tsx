@@ -1,18 +1,18 @@
-import type { SwitcherItem } from "../../types";
+import type { MenuItem } from "../../types";
 
-type SwitcherLinksProps = {
-  items: SwitcherItem[];
+type MenuLinksProps = {
+  items: MenuItem[];
   current?: string;
   languages?: boolean;
 };
 
-export default function SwitcherLinks(props: SwitcherLinksProps) {
+export default function MenuLinks(props: MenuLinksProps) {
   return (
-    <ul class="docs-switcher-list">
+    <ul class="docs-menu-list">
       {props.items.map((item) => (
         <li>
           <Link
-            class="docs-switcher-link"
+            class="docs-menu-link"
             href={item.url}
             lang={props.languages ? item.code : undefined}
             data-active={item.code === props.current ? "true" : undefined}

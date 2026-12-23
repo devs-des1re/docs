@@ -6,6 +6,7 @@ type BreadcrumbsProps = {
   routeBase: string;
   base: string;
   sidebar: LayoutProps["sidebarItems"];
+  label: string;
 };
 
 export default function Breadcrumbs(props: BreadcrumbsProps) {
@@ -15,7 +16,7 @@ export default function Breadcrumbs(props: BreadcrumbsProps) {
   if (props.items.length < 2) return null;
 
   return (
-    <nav class="docs-breadcrumbs" aria-label="Breadcrumb">
+    <nav class="docs-breadcrumbs" aria-label={props.label}>
       <ol>
         {props.items.map((item) => (
           <li>

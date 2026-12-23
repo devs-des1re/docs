@@ -1,6 +1,15 @@
 import type { DocsSidebarItem } from "@krate/plugin";
+import type { Labels } from "../../types";
 
-function SidebarItem({ item }: { item: DocsSidebarItem }) {
+type SidebarProps = { items: DocsSidebarItem[]; labels: Labels };
+
+function SidebarItem({
+  item,
+  toggle,
+}: {
+  item: DocsSidebarItem;
+  toggle: string;
+}) {
   const url = item.url || item.indexURL;
   const children = item.children || [];
   const collapsible = children.length > 0 && item.collapsible;
@@ -30,7 +39,7 @@ function SidebarItem({ item }: { item: DocsSidebarItem }) {
             class="docs-sidebar-toggle"
             open={item.expanded || item.active}
           >
-            <summary aria-label={`Toggle ${item.title}`}>
+            <summary aria-label={toggle.replace("{section}", item.title || "")}>
               <Icon name="mingcute:right-line" aria-hidden="true" />
             </summary>
           </details>
@@ -39,7 +48,7 @@ function SidebarItem({ item }: { item: DocsSidebarItem }) {
       {children.length > 0 && (
         <ul class="docs-sidebar-list">
           {children.map((child) => (
-            <SidebarItem item={child} />
+            <SidebarItem item={child} toggle={toggle} />
           ))}
         </ul>
       )}
@@ -47,12 +56,12 @@ function SidebarItem({ item }: { item: DocsSidebarItem }) {
   );
 }
 
-export default function Sidebar({ items }: { items: DocsSidebarItem[] }) {
+export default function Sidebar({ items, labels }: SidebarProps) {
   return (
-    <nav class="docs-sidebar" aria-label="Documentation">
+    <nav class="docs-sidebar" aria-label={labels.docsNav}>
       <ul class="docs-sidebar-list">
         {items.map((item) => (
-          <SidebarItem item={item} />
+          <SidebarItem item={item} toggle={labels.toggleSection} />
         ))}
       </ul>
     </nav>

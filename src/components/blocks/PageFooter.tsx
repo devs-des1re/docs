@@ -1,6 +1,6 @@
 import { feedbackUrl } from "../../lib/feedback-url";
 import { formatDate } from "../../lib/format-date";
-import type { Feedback, LayoutProps } from "../../types";
+import type { Feedback, Labels, LayoutProps } from "../../types";
 
 type PageFooterProps = {
   title: string;
@@ -8,6 +8,7 @@ type PageFooterProps = {
   lastUpdated?: string;
   tags: NonNullable<LayoutProps["tagLinks"]>;
   feedback?: Feedback;
+  labels: Labels;
 };
 
 export default function PageFooter(props: PageFooterProps) {
@@ -25,28 +26,28 @@ export default function PageFooter(props: PageFooterProps) {
       <div class="docs-page-meta">
         {props.lastUpdated && (
           <span>
-            Last updated{" "}
+            {props.labels.lastUpdated}{" "}
             <time dateTime={props.lastUpdated}>
-              {formatDate(props.lastUpdated)}
+              {formatDate(props.lastUpdated, props.labels.months)}
             </time>
           </span>
         )}
         {props.editUrl && (
           <a class="docs-text-button" href={props.editUrl}>
             <Icon name="mingcute:edit-2-line" aria-hidden="true" />
-            <span>Edit this page</span>
+            <span>{props.labels.editPage}</span>
           </a>
         )}
       </div>
       {props.feedback && (
         <div class="docs-feedback">
-          <span>{props.feedback.label || "Was this page helpful?"}</span>
+          <span>{props.labels.feedback}</span>
           <a
             class="docs-icon-button"
             href={feedbackUrl(props.feedback, props.title, true)}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Yes, this page was helpful"
+            aria-label={props.labels.feedbackYes}
           >
             <Icon name="mingcute:thumb-up-2-line" aria-hidden="true" />
           </a>
@@ -55,7 +56,7 @@ export default function PageFooter(props: PageFooterProps) {
             href={feedbackUrl(props.feedback, props.title, false)}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="No, this page was not helpful"
+            aria-label={props.labels.feedbackNo}
           >
             <Icon name="mingcute:thumb-down-2-line" aria-hidden="true" />
           </a>

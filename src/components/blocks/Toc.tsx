@@ -5,14 +5,15 @@ import TocTracker from "../ui/TocTracker";
 type TocProps = {
   items: LayoutProps["tocItems"];
   label: string;
+  levels: [number, number];
 };
 
-export default function Toc({ items, label }: TocProps) {
+export default function Toc({ items, label, levels }: TocProps) {
   return (
     <aside class="docs-toc">
       <nav aria-label={label}>
         <p class="docs-toc-label">{label}</p>
-        <TocLinks items={items} />
+        <TocLinks items={items} levels={levels} />
       </nav>
       <TocTracker />
     </aside>

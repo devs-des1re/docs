@@ -1,26 +1,23 @@
 import { defineDocsTheme } from "@krate/plugin";
-import type { DocsThemeOptions } from "./types";
+import { resolveOptions } from "./lib/options";
+import type { DocsThemeOptions, ResolvedOptions } from "./types";
 
-export type {
-  DocsThemeOptions,
-  Feature,
-  Feedback,
-  Hero,
-  LayoutProps,
-  Logo,
-  NavLink,
-  Site,
-  SocialLink,
-  Versions,
-} from "./types";
+export type * from "./types";
 
 export { docsLlms, type LlmsOptions } from "./llms";
 
-export function docsTheme(options: DocsThemeOptions = {}) {
+export type ThemeSettings = { layout?: string };
+
+export function docsTheme(
+  options: DocsThemeOptions | ResolvedOptions = {},
+  settings: ThemeSettings = {},
+) {
   return defineDocsTheme({
     name: "@devs-des1re/docs",
-    module: new URL("./layout.tsx", import.meta.url).href,
-    options,
+    ...(settings.layout
+      ? { layout: settings.layout }
+      : { module: new URL("./layout.tsx", import.meta.url).href }),
+    options: resolveOptions(options),
     titleSlot: true,
   });
 }

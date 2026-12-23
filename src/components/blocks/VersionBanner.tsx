@@ -1,24 +1,27 @@
+import type { Labels } from "../../types";
+
 type VersionBannerProps = {
   version: string;
   current: string;
   url: string;
   samePage: boolean;
+  labels: Labels;
 };
 
 export default function VersionBanner(props: VersionBannerProps) {
   return (
     <aside
       class="docs-version-banner"
-      aria-label="Old version"
+      aria-label={props.labels.version}
       data-pagefind-ignore
     >
       <Icon name="mingcute:history-line" aria-hidden="true" />
       <p>
-        You are reading the docs for {props.version}, an older version.{" "}
+        {props.labels.oldVersion.replace("{version}", props.version)}{" "}
         <Link href={props.url}>
           {props.samePage
-            ? `Read this page in ${props.current}`
-            : `Go to the ${props.current} docs`}
+            ? props.labels.oldVersionPage.replace("{version}", props.current)
+            : props.labels.oldVersionDocs.replace("{version}", props.current)}
         </Link>
       </p>
     </aside>

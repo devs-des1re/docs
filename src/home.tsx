@@ -7,22 +7,30 @@ import type { Feature, Hero, Site } from "./types";
 
 type HomeProps = {
   site: Site;
+  locale?: string;
   hero: Hero;
   features?: Feature[];
   children?: unknown;
 };
 
-export default function Home({ site, hero, features, children }: HomeProps) {
+export default function Home({
+  site,
+  locale,
+  hero,
+  features,
+  children,
+}: HomeProps) {
   const defaultMode = site.defaultTheme || "system";
   const oldVersions = (site.versions?.versions || []).filter(
     (version) => version !== site.versions?.current,
   );
-  const font = fontUrl(site.theme?.font);
-  const siteUrl = site.theme?.url;
+  const options = site.theme.locales?.[locale || ""] || site.theme;
+  const font = fontUrl(options.fonts);
+  const siteUrl = site.theme.url;
   const siteData = siteUrl
     ? websiteData(siteUrl, site.title, hero.tagline)
     : "";
-  const script = prePaint("theme", defaultMode);
+  const script = prePaint("theme", defaultMode, options.announcement);
 
   return (
     <>
@@ -31,6 +39,7 @@ export default function Home({ site, hero, features, children }: HomeProps) {
         {hero.tagline && <meta name="description" content={hero.tagline} />}
         {siteData && <script type="application/ld+json">{siteData}</script>}
         {font && <link rel="stylesheet" href={font} />}
+        {options.css && <style>{options.css}</style>}
         <script data-krate-once="docs-prepaint">{script}</script>
       </Head>
       <Shell
@@ -38,8 +47,7 @@ export default function Home({ site, hero, features, children }: HomeProps) {
         home="/"
         routeBase="/"
         path="/"
-        options={site.theme || {}}
-        links={site.theme?.nav || []}
+        options={options}
         oldVersions={oldVersions}
         socials={site.socials || []}
         sidebar={[]}
