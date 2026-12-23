@@ -1,17 +1,22 @@
-import { DocsSearch } from "@krate/base-docs-theme/search";
 import { Sheet } from "@krate/components";
 import { activeLink } from "../../lib/active-link";
 import type { ColorMode } from "../../lib/color-mode";
+import { navHref } from "../../lib/docs-links";
 import type { LayoutProps, Logo, NavLink } from "../../types";
+import Search from "../ui/Search";
 import SocialLinks from "../ui/SocialLinks";
 import ThemeToggle from "../ui/ThemeToggle";
 import Sidebar from "./Sidebar";
+import { DrawerSwitchers, Switchers } from "./Switchers";
 
 type NavbarProps = {
   siteTitle: string;
   home: string;
   path: string;
   links: NavLink[];
+  routeBase: string;
+  i18n?: LayoutProps["i18n"];
+  oldVersions: string[];
   logo?: Logo;
   socials: LayoutProps["socialLinks"];
   sidebar: LayoutProps["sidebarItems"];
@@ -58,7 +63,12 @@ export default function Navbar(props: NavbarProps) {
           {props.links.map((item) => (
             <Link
               class="docs-navbar-link"
-              href={item.link}
+              href={navHref(
+                item.link,
+                props.routeBase,
+                props.home,
+                props.sidebar,
+              )}
               data-active={item.link === active ? "true" : undefined}
             >
               {item.text}
@@ -68,13 +78,14 @@ export default function Navbar(props: NavbarProps) {
 
         <div class="docs-navbar-actions">
           {props.showSearch && (
-            <DocsSearch
-              placeholder={props.search?.placeholder || "Search"}
-              hotkey={props.search?.hotkey}
+            <Search
+              search={props.search}
               docsUrl={props.docsUrl}
+              oldVersions={props.oldVersions}
             />
           )}
           <div class="docs-navbar-socials">
+            <Switchers i18n={props.i18n} />
             <SocialLinks links={props.socials} />
           </div>
           <ThemeToggle
@@ -100,7 +111,12 @@ export default function Navbar(props: NavbarProps) {
             {props.links.map((item) => (
               <Link
                 class="docs-sidebar-link"
-                href={item.link}
+                href={navHref(
+                  item.link,
+                  props.routeBase,
+                  props.home,
+                  props.sidebar,
+                )}
                 data-active={item.link === active ? "true" : undefined}
               >
                 {item.text}
@@ -109,6 +125,7 @@ export default function Navbar(props: NavbarProps) {
           </nav>
         )}
         {props.sidebar.length > 0 && <Sidebar items={props.sidebar} />}
+        <DrawerSwitchers i18n={props.i18n} />
         <div class="docs-drawer-socials">
           <SocialLinks links={props.socials} />
         </div>

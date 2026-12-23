@@ -266,6 +266,128 @@ body {
   color: var(--color-text);
 }
 
+.docs-shell .docs-switcher-trigger {
+  gap: var(--space-xs);
+  height: 2.75rem;
+  padding: 0 0.9rem;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--color-muted);
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 500;
+  white-space: nowrap;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.docs-shell .docs-switcher-trigger:hover {
+  background: var(--color-hover);
+  color: var(--color-text);
+}
+
+.docs-shell .docs-switcher-panel {
+  top: calc(100% + 0.9rem);
+  right: 0;
+  left: auto;
+  min-width: 11rem;
+  max-height: 60vh;
+  overflow-y: auto;
+  padding: var(--space-sm);
+  transform: none;
+  border-color: var(--color-line);
+  border-radius: var(--radius-md);
+  background: var(--color-card);
+  box-shadow:
+    inset 0 1px 0 var(--color-edge),
+    0 10px 30px var(--color-shadow);
+}
+
+.docs-switcher-list {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.docs-shell .docs-switcher-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding: 0.45rem 0.75rem;
+  border-radius: var(--radius-sm);
+  color: var(--color-muted);
+  font-size: 0.95rem;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.docs-shell .docs-switcher-link:hover {
+  background: var(--color-hover);
+  color: var(--color-text);
+}
+
+.docs-shell .docs-switcher-link[data-active] {
+  color: var(--color-text);
+  font-weight: 500;
+}
+
+.docs-drawer-switchers {
+  display: grid;
+  gap: var(--space-md);
+  padding-top: var(--space-md);
+  border-top: 1px solid var(--color-line);
+}
+
+.docs-switcher-label {
+  margin: 0 0 var(--space-xs);
+  padding: 0 0.75rem;
+  font-size: var(--text-sm);
+  font-weight: 500;
+}
+
+.docs-version-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  margin-bottom: var(--space-lg);
+  padding: 0.75rem var(--space-md);
+  border: 1px solid
+    color-mix(in srgb, var(--color-warning) 32%, var(--color-line));
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--color-warning) 7%, transparent);
+  color: var(--color-text-soft);
+  font-size: var(--text-sm);
+}
+
+.docs-version-banner svg {
+  flex-shrink: 0;
+  margin-top: 0.1rem;
+  color: var(--color-warning);
+  font-size: 1.1rem;
+}
+
+.docs-version-banner p {
+  margin: 0;
+}
+
+.docs-shell .docs-version-banner a {
+  color: var(--color-text);
+  text-decoration: underline;
+  text-decoration-color: var(--color-faint);
+  text-underline-offset: 3px;
+  transition: text-decoration-color 0.2s ease;
+}
+
+.docs-shell .docs-version-banner a:hover {
+  text-decoration-color: var(--color-text);
+}
+
 .docs-navbar-actions {
   display: flex;
   align-items: center;

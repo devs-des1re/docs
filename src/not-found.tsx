@@ -11,6 +11,9 @@ type NotFoundProps = {
 
 export default function NotFound({ site, title, text }: NotFoundProps) {
   const defaultMode = site.defaultTheme || "system";
+  const oldVersions = (site.versions?.versions || []).filter(
+    (version) => version !== site.versions?.current,
+  );
   const font = fontUrl(site.theme?.font);
   const script = prePaint("theme", defaultMode);
 
@@ -24,8 +27,11 @@ export default function NotFound({ site, title, text }: NotFoundProps) {
       <Shell
         siteTitle={site.title}
         home="/"
+        routeBase="/"
         path=""
         options={site.theme || {}}
+        links={site.theme?.nav || []}
+        oldVersions={oldVersions}
         socials={site.socials || []}
         sidebar={[]}
         storageKey="theme"

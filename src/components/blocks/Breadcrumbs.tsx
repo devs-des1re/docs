@@ -1,23 +1,30 @@
+import { crumbHref } from "../../lib/docs-links";
 import type { LayoutProps } from "../../types";
 
 type BreadcrumbsProps = {
   items: LayoutProps["breadcrumbs"];
+  routeBase: string;
+  base: string;
+  sidebar: LayoutProps["sidebarItems"];
 };
 
-export default function Breadcrumbs({ items }: BreadcrumbsProps) {
-  if (items.length < 2) return null;
+export default function Breadcrumbs(props: BreadcrumbsProps) {
+  const href = (url: string) =>
+    crumbHref(url, props.routeBase, props.base, props.sidebar);
+
+  if (props.items.length < 2) return null;
 
   return (
     <nav class="docs-breadcrumbs" aria-label="Breadcrumb">
       <ol>
-        {items.map((item) => (
+        {props.items.map((item) => (
           <li>
-            {item.isLast || !item.url ? (
+            {item.isLast || !href(item.url) ? (
               <span aria-current={item.isLast ? "page" : undefined}>
                 {item.label}
               </span>
             ) : (
-              <Link href={item.url}>{item.label}</Link>
+              <Link href={href(item.url)}>{item.label}</Link>
             )}
           </li>
         ))}

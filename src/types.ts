@@ -15,6 +15,7 @@ export type Feedback = {
 };
 
 export type DocsThemeOptions = {
+  url?: string;
   nav?: NavLink[];
   logo?: Logo;
   font?: string | false;
@@ -27,8 +28,20 @@ export type LayoutProps = DocsLayoutProps<DocsThemeOptions>;
 
 export type SocialLink = LayoutProps["socialLinks"][number];
 
+export type SwitcherItem = {
+  code?: string;
+  label: string;
+  url: string;
+};
+
+export type Versions = {
+  current: string;
+  versions: string[];
+};
+
 export type Site = {
   title: string;
+  versions?: Versions;
   home?: string;
   socials?: SocialLink[];
   defaultTheme?: ColorMode;

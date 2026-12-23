@@ -25,7 +25,8 @@
     "./globals.css": "./src/styles/globals.css",
     "./package.json": "./package.json",
     "./home": "./src/home.tsx",
-    "./not-found": "./src/not-found.tsx"
+    "./not-found": "./src/not-found.tsx",
+    "./llms": "./src/llms.ts"
   },
   "files": [
     "src"

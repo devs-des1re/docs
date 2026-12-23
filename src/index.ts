@@ -11,7 +11,10 @@ export type {
   NavLink,
   Site,
   SocialLink,
+  Versions,
 } from "./types";
+
+export { docsLlms, type LlmsOptions } from "./llms";
 
 export function docsTheme(options: DocsThemeOptions = {}) {
   return defineDocsTheme({
