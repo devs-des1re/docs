@@ -1,11 +1,11 @@
 import { defineConfig, docs } from "@krate/core";
-import { docsTheme } from "@devs-des1re/docs";
+import { docsLlms, docsTheme } from "@devs-des1re/docs";
 import { site } from "./src/site";
 
 export default defineConfig({
   entry: "src/pages/index.tsx",
   site: {
-    url: "https://example.com",
+    url: site.theme?.url,
     name: site.title,
     description: "A test site for the docs theme.",
   },
@@ -15,7 +15,13 @@ export default defineConfig({
     admonitions: true,
     codeHighlight: true,
   },
+  i18n: {
+    defaultLocale: "en",
+    locales: ["en", "fr"],
+  },
+  versions: site.versions,
   plugins: [
+    docsLlms(),
     docs({
       contentDir: "src/content/docs",
       title: site.title,
