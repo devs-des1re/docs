@@ -19,10 +19,17 @@ export default defineConfig({
       contentDir: "src/content/docs",
       title: "Playground",
       defaultTheme: "system",
+      links: [
+        {
+          icon: "akar-icons:github-fill",
+          url: "https://github.com/devs-des1re",
+        },
+      ],
       theme: docsTheme({
+        logo: "/logo.png",
         nav: [
           { text: "Guide", link: "/docs/getting-started" },
-          { text: "GitHub", link: "https://github.com/devs-des1re/docs" },
+          { text: "Writing", link: "/docs/guides" },
         ],
       }),
     }),
