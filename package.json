@@ -60,6 +60,7 @@
     "vitest": "^5.1.2"
   },
   "peerDependencies": {
+    "@krate/components": "^0.6.0",
     "@krate/core": "^0.6.0",
     "@krate/runtime": "^0.6.0"
   }

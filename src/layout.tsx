@@ -3,11 +3,19 @@ import Navbar from "./components/blocks/Navbar";
 import Pagination from "./components/blocks/Pagination";
 import Sidebar from "./components/blocks/Sidebar";
 import Toc from "./components/blocks/Toc";
+import TocMenu from "./components/blocks/TocMenu";
 import type { LayoutProps } from "./types";
 import "./styles/globals.css";
 
+const SATOSHI =
+  "https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap";
+
 export default function Layout(props: LayoutProps) {
+  const options = props.options || {};
+  const home = props.routeBase || "/docs";
+  const font = options.font === undefined ? SATOSHI : options.font;
   const showToc = !props.tocHidden && props.tocItems.length > 0;
+  const tocLabel = props.tocLabel || "On this page";
 
   return (
     <div class="docs-shell">
@@ -16,6 +24,7 @@ export default function Layout(props: LayoutProps) {
         {props.description && (
           <meta name="description" content={props.description} />
         )}
+        {font && <link rel="stylesheet" href={font} />}
       </Head>
 
       <a class="docs-skip" href="#content">
@@ -24,12 +33,20 @@ export default function Layout(props: LayoutProps) {
 
       <Navbar
         siteTitle={props.siteTitle}
-        home={props.routeBase || "/docs"}
-        links={props.options?.nav || []}
+        home={home}
+        path={`${home}/${props.currentPath}`}
+        links={options.nav || []}
+        logo={options.logo}
+        socials={props.socialLinks || []}
+        sidebar={props.sidebarItems}
+        storageKey={props.colorMode?.storageKey || "theme"}
+        defaultMode={props.colorMode?.default || "system"}
       />
 
       <div class="docs-body">
-        <Sidebar items={props.sidebarItems} />
+        <aside class="docs-side">
+          <Sidebar items={props.sidebarItems} />
+        </aside>
 
         <main class="docs-main" id="content">
           <Breadcrumbs items={props.breadcrumbs} />
@@ -42,6 +59,7 @@ export default function Layout(props: LayoutProps) {
           {props.description && (
             <p class="docs-description">{props.description}</p>
           )}
+          {showToc && <TocMenu items={props.tocItems} label={tocLabel} />}
           <div class="docs-content">{props.children}</div>
           <Pagination
             prevTitle={props.prevTitle}
@@ -51,13 +69,10 @@ export default function Layout(props: LayoutProps) {
           />
         </main>
 
-        {showToc && (
-          <Toc
-            items={props.tocItems}
-            label={props.tocLabel || "On this page"}
-          />
-        )}
+        {showToc && <Toc items={props.tocItems} label={tocLabel} />}
       </div>
+
+      <div class="docs-light" aria-hidden="true" />
     </div>
   );
 }
