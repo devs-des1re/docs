@@ -76,7 +76,7 @@ describe("languages", () => {
     expect(count(html, /hreflang="?(en|fr|x-default)/gi)).toBe(3);
     expect(html).toMatch(/href="?\/fr\/docs[" ][^>]*docs-navbar-title/);
     expect(html).toMatch(
-      /href="?\/fr\/docs\/getting-started[" ][^>]*docs-navbar-link/,
+      /docs-navbar-link"? href="?\/fr\/docs\/getting-started[" ]/,
     );
   });
 });
@@ -100,7 +100,9 @@ describe("versions", () => {
     const html = page("docs/v1/guides/writing/");
     const crumbs = html.slice(html.indexOf("docs-breadcrumbs"));
 
-    expect(html).toMatch(/href="?\/docs\/v1\/guides[" ][^>]*docs-navbar-link/);
+    expect(html).toMatch(
+      /href="?\/docs\/v1\/guides\/writing[" ][^>]*docs-menu-link/,
+    );
     expect(crumbs.slice(0, crumbs.indexOf("</nav>"))).toMatch(
       /href="?\/docs\/v1\/guides\/[" >]/,
     );

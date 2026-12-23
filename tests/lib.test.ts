@@ -2,10 +2,13 @@ import { describe, expect, it } from "vitest";
 import { feedbackUrl } from "../src/lib/feedback-url";
 import { formatDate } from "../src/lib/format-date";
 import { prePaint } from "../src/lib/head";
+import { defaultLabels } from "../src/lib/options";
 
 describe("formatDate", () => {
   it("formats ISO dates", () => {
-    expect(formatDate("2026-01-05T23:59:00Z")).toBe("5 January 2026");
+    expect(formatDate("2026-01-05T23:59:00Z", defaultLabels.months)).toBe(
+      "5 January 2026",
+    );
   });
 });
 

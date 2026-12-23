@@ -17,7 +17,7 @@ describe("built playground", () => {
   });
 
   it("renders nav links from the theme options", () => {
-    expect(page("")).toMatch(/docs-navbar-link[^>]*>Writing</);
+    expect(page("")).toMatch(/docs-navbar-link[^>]*><span>Guide</);
   });
 
   it("lists nested pages and marks the current one", () => {
@@ -26,7 +26,7 @@ describe("built playground", () => {
       html.match(/<a[^>]*aria-current="?page"?[^>]*>/g) ?? []
     ).filter((link) => link.includes("docs-sidebar-link"));
 
-    expect(current).toHaveLength(2);
+    expect(current).toHaveLength(3);
     for (const link of current) {
       expect(link).toContain("/docs/guides/writing");
     }
@@ -34,7 +34,7 @@ describe("built playground", () => {
 
   it("marks the nav link for the current section", () => {
     expect(page("guides/writing/")).toMatch(
-      /docs-navbar-link"?[^>]*data-active[^>]*>Writing</,
+      /docs-menu-trigger docs-menu-current[\s\S]{0,400}?<span>Writing</,
     );
   });
 
@@ -69,5 +69,33 @@ describe("built playground", () => {
       expect(html, file).toContain("data-platform");
       expect(html, file).toContain("api.fontshare.com");
     }
+  });
+
+  it("shows the button, announcement and footer", () => {
+    const html = page("");
+
+    expect(html).toMatch(/docs-cta"? href="?\/docs\/getting-started/);
+    expect(html).toContain("Version 2 is out.");
+    expect(html).toContain("Released under the MIT License.");
+  });
+
+  it("keeps their links inside the old version", () => {
+    const html = page("v1/");
+    const footer = html.slice(html.indexOf("docs-site-footer"));
+
+    expect(html).toMatch(/docs-cta"? href="?\/docs\/v1\/getting-started/);
+    expect(html).toMatch(
+      /href="?\/docs\/v1\/getting-started[^>]*>See what is new/,
+    );
+    expect(footer).toMatch(/href="?\/docs\/v1\/guides\/writing/);
+  });
+
+  it("translates built-in text", () => {
+    const html = readFileSync("playground/dist/fr/docs/index.html", "utf8");
+
+    expect(html).toContain("Rechercher");
+    expect(html).toContain("Copier la page");
+    expect(html).toMatch(/docs-cta"? href="?\/fr\/docs\/getting-started/);
+    expect(html).not.toContain("Copy page");
   });
 });

@@ -12,8 +12,15 @@ describe("docsTheme", () => {
   });
 
   it("forwards its options", () => {
-    const options = { nav: [{ text: "Guide", link: "/docs" }] };
+    const nav = [{ text: "Guide", link: "/docs" }];
 
-    expect(docsTheme(options).options).toEqual(options);
+    expect(docsTheme({ nav }).options).toMatchObject({ nav });
+  });
+
+  it("uses a replacement layout when given one", () => {
+    const theme = docsTheme({}, { layout: "./src/theme/layout.tsx" });
+
+    expect(theme.layout).toBe("./src/theme/layout.tsx");
+    expect(theme.module).toBeUndefined();
   });
 });
