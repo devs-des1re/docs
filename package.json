@@ -1,0 +1,66 @@
+{
+  "name": "@devs-des1re/docs",
+  "version": "0.1.0",
+  "description": "A Krate docs theme with a floating navbar, light and dark modes, and full customisation.",
+  "license": "MIT",
+  "author": "Arjun Patel",
+  "type": "module",
+  "homepage": "https://github.com/devs-des1re/docs#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/devs-des1re/docs.git"
+  },
+  "bugs": {
+    "url": "https://github.com/devs-des1re/docs/issues"
+  },
+  "keywords": [
+    "krate",
+    "docs",
+    "documentation",
+    "theme"
+  ],
+  "exports": {
+    ".": "./src/index.ts",
+    "./layout": "./src/layout.tsx",
+    "./globals.css": "./src/styles/globals.css",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "dev": "krate dev playground",
+    "build": "krate build playground",
+    "serve": "krate serve playground",
+    "typecheck": "krate types playground && tsc --noEmit",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@krate/plugin": "^0.6.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@krate/components": "^0.6.0",
+    "@krate/core": "^0.6.0",
+    "@krate/docs": "^0.6.0",
+    "@krate/runtime": "^0.6.0",
+    "@types/node": "^26.6.12",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
+    "prettier": "^3.10.3",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.77.0",
+    "vitest": "^5.1.2"
+  },
+  "peerDependencies": {
+    "@krate/core": "^0.6.0",
+    "@krate/runtime": "^0.6.0"
+  }
+}
