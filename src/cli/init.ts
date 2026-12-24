@@ -11,6 +11,7 @@ import { logger } from "../lib/logger.js";
 import { PACKAGE, PACKAGE_ROOT } from "./parts.js";
 
 const TEMPLATE = join(PACKAGE_ROOT, "template");
+const TITLE = '"My docs"';
 
 type Manifest = {
   name?: string;
@@ -90,14 +91,15 @@ export function init(directory = ".") {
       continue;
     }
 
-    const content = readFileSync(join(TEMPLATE, file), "utf8");
+    const content = readFileSync(join(TEMPLATE, file));
     mkdirSync(dirname(path), { recursive: true });
     writeFileSync(
       path,
-      content.replaceAll(
-        '"My docs"',
-        JSON.stringify(titleFrom(basename(root))),
-      ),
+      content.includes(TITLE)
+        ? content
+            .toString("utf8")
+            .replaceAll(TITLE, JSON.stringify(titleFrom(basename(root))))
+        : content,
     );
     logger.info(`Added ${label}`);
   }
