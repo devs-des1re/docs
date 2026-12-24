@@ -309,6 +309,23 @@ describe("announcement", () => {
   }, 30_000);
 });
 
+describe("announcement that cannot be dismissed", () => {
+  it("shows after another one was dismissed", async () => {
+    const { page, close } = await site.visit("/docs/getting-started/");
+
+    await page.locator(".docs-announcement-close").click();
+    await page
+      .locator(".docs-navbar-socials .docs-icon-button[role=button]:visible")
+      .click();
+    await page.locator(".docs-menu-panel a[lang=fr]:visible").click();
+    await page.waitForURL("**/fr/docs/getting-started/");
+    await expect
+      .poll(() => page.locator(".docs-announcement").isVisible())
+      .toBe(true);
+    await close();
+  }, 30_000);
+});
+
 describe("search", () => {
   it.each([
     ["/docs/", /^\/docs\/(?!v1)/],

@@ -1,11 +1,14 @@
-const KEY = "docs-announcement";
+export const dismissedKey = (text: string) => `docs-announcement:${text}`;
 
-let current = "";
 let watching = false;
 
 function isDismissed() {
+  const bar = document.querySelector<HTMLElement>(".docs-announcement");
+  const text = bar?.dataset.dismissible;
+  if (!text) return false;
+
   try {
-    return localStorage.getItem(KEY) === current;
+    return localStorage.getItem(dismissedKey(text)) !== null;
   } catch {
     return false;
   }
@@ -21,8 +24,7 @@ function sync() {
   if (!dismissed && root.dataset.announcement) delete root.dataset.announcement;
 }
 
-export function watchAnnouncement(text: string) {
-  current = text;
+export function watchAnnouncement() {
   sync();
   if (watching) return;
 
@@ -35,7 +37,7 @@ export function watchAnnouncement(text: string) {
 
 export function dismissAnnouncement(text: string) {
   try {
-    localStorage.setItem(KEY, text);
+    localStorage.setItem(dismissedKey(text), "1");
   } catch {
     document
       .querySelectorAll(".docs-announcement")

@@ -1,4 +1,5 @@
 import type { Announcement, Fonts } from "../types";
+import { dismissedKey } from "./announcement";
 import type { ColorMode } from "./color-mode";
 
 const SATOSHI =
@@ -14,9 +15,12 @@ export function fontHost(fonts?: Fonts) {
 
 function announcementScript(announcement?: Announcement) {
   if (!announcement?.dismissible) return "";
-  const text = JSON.stringify(announcement.text).replace(/</g, "\\u003c");
+  const key = JSON.stringify(dismissedKey(announcement.text)).replace(
+    /</g,
+    "\\u003c",
+  );
 
-  return `if(localStorage.getItem('docs-announcement')===${text})document.documentElement.setAttribute('data-announcement','hidden');`;
+  return `if(localStorage.getItem(${key}))document.documentElement.setAttribute('data-announcement','hidden');`;
 }
 
 export function prePaint(

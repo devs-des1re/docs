@@ -11,14 +11,13 @@ type AnnouncementProps = {
 };
 
 export default function Announcement(props: AnnouncementProps) {
-  onMount(() => {
-    if (props.dismissible) watchAnnouncement(props.text);
-  });
+  onMount(() => watchAnnouncement());
 
   return (
     <aside
       class="docs-announcement"
       aria-label={props.label}
+      data-dismissible={props.dismissible ? props.text : undefined}
       data-pagefind-ignore
     >
       <p>
