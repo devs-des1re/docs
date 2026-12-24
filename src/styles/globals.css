@@ -732,13 +732,13 @@ input[data-ka="x"]:not(:checked) ~ .docs-menu {
 }
 
 .docs-sidebar-toggle summary,
-.docs-toc-menu summary {
+.docs-disclosure summary {
   cursor: pointer;
   list-style: none;
 }
 
 .docs-sidebar-toggle summary::-webkit-details-marker,
-.docs-toc-menu summary::-webkit-details-marker {
+.docs-disclosure summary::-webkit-details-marker {
   display: none;
 }
 
@@ -754,8 +754,7 @@ input[data-ka="x"]:not(:checked) ~ .docs-menu {
   color: var(--color-text);
 }
 
-.docs-sidebar-toggle[open] svg,
-.docs-toc-menu[open] summary svg {
+.docs-sidebar-toggle[open] svg {
   transform: rotate(90deg);
 }
 
@@ -805,8 +804,7 @@ input[data-ka="x"]:not(:checked) ~ .docs-menu {
   line-height: 1.7;
 }
 
-.docs-toc-menu {
-  margin-top: var(--space-lg);
+.docs-disclosure {
   border: 1px solid var(--color-line);
   border-radius: var(--radius-md);
   background: var(--color-glass);
@@ -814,12 +812,52 @@ input[data-ka="x"]:not(:checked) ~ .docs-menu {
   font-size: var(--text-sm);
 }
 
-.docs-toc-menu summary {
+.docs-disclosure summary {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  gap: var(--space-sm);
   padding: 0.7rem var(--space-md);
+  border-radius: var(--radius-md);
   font-weight: 500;
+}
+
+.docs-disclosure summary svg {
+  margin-left: auto;
+  transition: transform 0.3s var(--ease-out);
+}
+
+.docs-disclosure details[open] summary svg {
+  transform: rotate(180deg);
+}
+
+.docs-disclosure-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    grid-template-rows 0.3s var(--ease-out),
+    opacity 0.2s ease,
+    visibility 0s 0.3s;
+}
+
+.docs-disclosure:has(> details[open]) > .docs-disclosure-body {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  visibility: visible;
+  transition:
+    grid-template-rows 0.3s var(--ease-out),
+    opacity 0.3s ease,
+    visibility 0s;
+}
+
+.docs-disclosure-body > div {
+  overflow: hidden;
+  min-height: 0;
+}
+
+.docs-toc-menu {
+  margin-top: var(--space-lg);
 }
 
 .docs-toc-menu .docs-toc-list {

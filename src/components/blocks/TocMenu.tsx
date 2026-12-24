@@ -1,4 +1,5 @@
 import type { LayoutProps } from "../../types";
+import Disclosure from "../ui/Disclosure";
 import TocLinks from "../ui/TocLinks";
 
 type TocMenuProps = {
@@ -9,12 +10,10 @@ type TocMenuProps = {
 
 export default function TocMenu({ items, label, levels }: TocMenuProps) {
   return (
-    <details class="docs-toc-menu">
-      <summary>
-        <span>{label}</span>
-        <Icon name="mingcute:right-line" aria-hidden="true" />
-      </summary>
-      <TocLinks items={items} levels={levels} />
-    </details>
+    <div class="docs-toc-menu">
+      <Disclosure label={label}>
+        <TocLinks items={items} levels={levels} />
+      </Disclosure>
+    </div>
   );
 }
