@@ -23,6 +23,7 @@ type Config = {
     localeLabels?: Record<string, string>;
   };
   versions?: { current?: string; versions?: string[] };
+  trailingSlash?: string;
 };
 
 function read(file: string) {
@@ -64,6 +65,7 @@ export const hooks = definePluginHooks<LlmsOptions>({
       oldVersions: (config.versions?.versions || []).filter(
         (version) => version !== config.versions?.current,
       ),
+      trailingSlash: config.trailingSlash !== "never",
     });
 
     return {

@@ -55,3 +55,50 @@ describe("llms", () => {
     );
   });
 });
+
+describe("frontmatter", () => {
+  const parse = (lines: string) =>
+    parsePage("a.md", `---\n${lines}\n---\nText`);
+
+  it("reads values over several lines", () => {
+    expect(
+      parse("description: >\n  One\n  two\n\n  three\ntitle: A").description,
+    ).toBe("One two three");
+    expect(parse("description: One\n  two\ntitle: A")).toMatchObject({
+      description: "One two",
+      title: "A",
+    });
+  });
+
+  it("leaves out comments and unescapes quotes", () => {
+    expect(parse("title: A # note\ndraft: true # soon")).toMatchObject({
+      title: "A",
+      draft: true,
+    });
+    expect(parse('title: "A # \\"b\\"" # note').title).toBe('A # "b"');
+    expect(parse("title: 'It''s'").title).toBe("It's");
+    expect(parse("title: C#").title).toBe("C#");
+  });
+
+  it("ignores a byte order mark and an invalid order", () => {
+    const page = parsePage(
+      "a.md",
+      "\uFEFF---\ndraft: true\norder: first\n---\nText",
+    );
+
+    expect(page).toMatchObject({ draft: true, order: 999, body: "Text" });
+  });
+
+  it("leaves out trailing slashes when the site does", () => {
+    const { index } = buildLlms(
+      [parsePage("index.md", ""), parse("title: A")],
+      {
+        ...site,
+        trailingSlash: false,
+      },
+    );
+
+    expect(index).toContain("(https://a.b/docs)");
+    expect(index).toContain("(https://a.b/docs/a)");
+  });
+});

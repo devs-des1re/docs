@@ -16,27 +16,54 @@ type LlmsSite = {
   locales: string[];
   localeLabels: Record<string, string>;
   oldVersions: string[];
+  trailingSlash?: boolean;
 };
 
 const LAST = 999;
 
+function unquote(value: string) {
+  const single = value.match(/^'((?:''|[^'])*)'/);
+  if (single) return single[1].replaceAll("''", "'");
+
+  const double = value.match(/^"(?:\\.|[^"\\])*"/);
+  if (double) {
+    try {
+      return String(JSON.parse(double[0]));
+    } catch {
+      return double[0].slice(1, -1);
+    }
+  }
+
+  return value.replace(/(^|\s)#.*$/, "").trim();
+}
+
 function field(frontmatter: string, name: string) {
-  const match = frontmatter.match(new RegExp(`^${name}:[ \\t]*(.*)$`, "m"));
-  return (match?.[1] || "").trim().replace(/^(["'])(.*)\1$/, "$2");
+  const match = frontmatter.match(
+    new RegExp(`^${name}:[ \\t]*(.*)((?:\\n(?:[ \\t]+.*|(?=\\n)))*)`, "m"),
+  );
+  if (!match) return "";
+
+  const [, first, rest] = match;
+  const lines = rest.split("\n").map((line) => line.trim());
+  if (/^[|>][-+\d]*\s*(#.*)?$/.test(first)) {
+    return lines.filter(Boolean).join(" ");
+  }
+  return unquote([first.trim(), ...lines].filter(Boolean).join(" "));
 }
 
 export function parsePage(file: string, source: string): LlmsPage {
-  const text = source.replace(/\r\n/g, "\n");
+  const text = source.replace(/^\uFEFF/, "").replace(/\r\n/g, "\n");
   const match = text.match(/^---\n([\s\S]*?)\n---\n?/);
   const frontmatter = match?.[1] || "";
   const body = text.slice(match?.[0].length || 0).trim();
+  const order = Number(field(frontmatter, "order") || LAST);
   const name = file.replace(/\.mdx?$/, "").replace(/\/index$/, "");
 
   return {
     file,
     title: field(frontmatter, "title") || name.split("/").pop() || name,
     description: field(frontmatter, "description"),
-    order: Number(field(frontmatter, "order") || LAST),
+    order: Number.isNaN(order) ? LAST : order,
     draft: field(frontmatter, "draft") === "true",
     body,
   };
@@ -98,7 +125,7 @@ export function buildLlms(all: LlmsPage[], site: LlmsSite) {
     const locale = translations.includes(slug[0]) ? `/${slug.shift()}` : "";
     const base = `${site.url.replace(/\/+$/, "")}${locale}${site.routeBase}`;
 
-    return `${[base, ...slug].join("/")}/`;
+    return `${[base, ...slug].join("/")}${site.trailingSlash === false ? "" : "/"}`;
   };
   const line = (page: LlmsPage) =>
     `- [${page.title}](${url(page)})${page.description ? `: ${page.description}` : ""}`;
