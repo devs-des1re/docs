@@ -3,7 +3,7 @@ const TEXT = 3;
 const SKIP =
   "button, script, style, svg, input[type=radio], .heading-anchor, .krate-tabs-list";
 const BLOCK =
-  "address, article, blockquote, details, div, dl, figure, h1, h2, h3, h4, h5, h6, hr, ol, p, pre, section, table, ul";
+  "address, article, blockquote, dd, details, div, dl, dt, figcaption, figure, h1, h2, h3, h4, h5, h6, hr, ol, p, pre, section, summary, table, ul";
 
 function fence(code: string, info: string) {
   let ticks = "```";
@@ -21,9 +21,32 @@ function indent(text: string, prefix: string, first = prefix) {
     .join("\n");
 }
 
+function escape(text: string) {
+  return text.replace(
+    /[\\`*]|~~|(?<!\w)_|_(?!\w)|<(?=[a-z/!?])|&(?=#?\w+;)|\[(?=[^\]]*\]\()/gi,
+    "\\$&",
+  );
+}
+
+function wrap(mark: string, text: string) {
+  const content = text.trim();
+  if (!content) return text;
+
+  const start = text.slice(0, text.length - text.trimStart().length);
+  return `${start}${mark}${content}${mark}${text.slice(text.trimEnd().length)}`;
+}
+
+function inlineCode(code: string) {
+  const runs = (code.match(/`+/g) || []).map((run) => run.length);
+  if (!runs.length) return `\`${code}\``;
+
+  const ticks = "`".repeat(Math.max(2, Math.max(...runs) + 1));
+  return `${ticks} ${code} ${ticks}`;
+}
+
 function inline(node: Node): string {
   if (node.nodeType === TEXT) {
-    return (node.textContent || "").replace(/\s+/g, " ");
+    return escape((node.textContent || "").replace(/\s+/g, " "));
   }
   if (node.nodeType !== ELEMENT) return "";
 
@@ -35,15 +58,14 @@ function inline(node: Node): string {
   switch (element.tagName) {
     case "STRONG":
     case "B":
-      return `**${text()}**`;
+      return wrap("**", text());
     case "EM":
     case "I":
-      return `*${text()}*`;
+      return wrap("*", text());
     case "DEL":
-      return `~~${text()}~~`;
+      return wrap("~~", text());
     case "CODE": {
-      const code = element.textContent || "";
-      return code.includes("`") ? `\`\` ${code} \`\`` : `\`${code}\``;
+      return inlineCode(element.textContent || "");
     }
     case "BR":
       return "\n";
@@ -85,12 +107,7 @@ function list(element: Element) {
 function table(element: Element) {
   const rows = [...element.querySelectorAll("tr")].map((row) =>
     [...row.children].map((cell) =>
-      [...cell.childNodes]
-        .map(inline)
-        .join("")
-        .trim()
-        .replace(/\n/g, " ")
-        .replace(/\|/g, "\\|"),
+      blocks(cell, "\n").replace(/\n+/g, "<br>").replace(/\|/g, "\\|"),
     ),
   );
   if (rows.length === 0) return "";

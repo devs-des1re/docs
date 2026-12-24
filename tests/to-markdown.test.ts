@@ -85,3 +85,34 @@ describe("toMarkdown", () => {
     ).toBe("1. **Install**\n\n   Run it");
   });
 });
+
+describe("toMarkdown edge cases", () => {
+  it("separates terms from their definitions", () => {
+    expect(convert("<dl><dt>Term</dt><dd>Meaning</dd></dl>")).toBe(
+      "Term\n\nMeaning",
+    );
+  });
+
+  it("keeps list items in table cells apart", () => {
+    expect(
+      convert(
+        "<table><tr><td>a<ul><li>x</li><li>y</li></ul></td></tr></table>",
+      ),
+    ).toBe("| a<br>- x<br>- y |\n| --- |");
+  });
+
+  it("uses enough backticks around inline code", () => {
+    expect(convert("<code>a``b</code>")).toBe("``` a``b ```");
+    expect(convert("<code>a`b</code>")).toBe("`` a`b ``");
+  });
+
+  it("escapes text that looks like Markdown or HTML", () => {
+    expect(convert("<p>a *b* _c_ snake_case &lt;div&gt; [x](y)</p>")).toBe(
+      "a \\*b\\* \\_c\\_ snake_case \\<div> \\[x](y)",
+    );
+  });
+
+  it("moves spaces out of bold text", () => {
+    expect(convert("<p>x <strong>b </strong>y</p>")).toBe("x **b** y");
+  });
+});
