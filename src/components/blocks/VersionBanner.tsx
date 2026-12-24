@@ -1,3 +1,4 @@
+import { fill } from "../../lib/fill";
 import type { Labels } from "../../types";
 
 type VersionBannerProps = {
@@ -17,11 +18,11 @@ export default function VersionBanner(props: VersionBannerProps) {
     >
       <Icon name="mingcute:history-line" aria-hidden="true" />
       <p>
-        {props.labels.oldVersion.replace("{version}", props.version)}{" "}
+        {fill(props.labels.oldVersion, { version: props.version })}{" "}
         <Link href={props.url}>
           {props.samePage
-            ? props.labels.oldVersionPage.replace("{version}", props.current)
-            : props.labels.oldVersionDocs.replace("{version}", props.current)}
+            ? fill(props.labels.oldVersionPage, { version: props.current })
+            : fill(props.labels.oldVersionDocs, { version: props.current })}
         </Link>
       </p>
     </aside>

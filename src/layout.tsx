@@ -15,6 +15,7 @@ import {
   hasCurrentVersion,
   isOldVersion,
 } from "./lib/docs-links";
+import { fill } from "./lib/fill";
 import { fontHost, fontUrl, prePaint } from "./lib/head";
 import { absoluteUrl, breadcrumbData } from "./lib/structured-data";
 import type { LayoutProps, ResolvedOptions } from "./types";
@@ -59,9 +60,10 @@ export default function Layout(props: LayoutProps) {
       (item) => item.depth >= levels[0] && item.depth <= levels[1],
     );
   const showSidebar = options.sidebar !== false;
-  const pageTitle = (options.titleTemplate || "{page} | {site}")
-    .replace("{page}", props.pageTitle)
-    .replace("{site}", props.siteTitle);
+  const pageTitle = fill(options.titleTemplate || "{page} | {site}", {
+    page: props.pageTitle,
+    site: props.siteTitle,
+  });
   const tocLabel = props.tocLabel || labels.onThisPage;
   const storageKey = props.colorMode?.storageKey || "theme";
   const defaultMode = props.colorMode?.default || "system";

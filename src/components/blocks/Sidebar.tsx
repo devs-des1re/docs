@@ -1,4 +1,5 @@
 import type { DocsSidebarItem } from "@krate/plugin";
+import { fill } from "../../lib/fill";
 import type { Labels } from "../../types";
 
 type SidebarProps = { items: DocsSidebarItem[]; labels: Labels };
@@ -39,7 +40,7 @@ function SidebarItem({
             class="docs-sidebar-toggle"
             open={item.expanded || item.active}
           >
-            <summary aria-label={toggle.replace("{section}", item.title || "")}>
+            <summary aria-label={fill(toggle, { section: item.title || "" })}>
               <Icon name="mingcute:right-line" aria-hidden="true" />
             </summary>
           </details>
