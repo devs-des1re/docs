@@ -65,6 +65,8 @@ export const site = defineSite({
 });
 ```
 
+Projects made with `init` come with a default logo, used in the navbar and as the favicon. Replace `public/logo.png` to use your own.
+
 Pass `site.theme` to `docsTheme`, and `site` to the `Home` and `NotFound` pages from `@devs-des1re/docs/home` and `@devs-des1re/docs/not-found`. Give those pages a `locale` to show them in another language, for example in `src/pages/fr/index.tsx`.
 
 | Option         | Default  | What it does                                            |

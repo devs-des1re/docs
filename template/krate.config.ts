@@ -8,6 +8,7 @@ export default defineConfig({
     url: site.url,
     name: site.title,
     description: site.description,
+    icon: "/logo.png",
   },
   markdown: {
     gfm: true,

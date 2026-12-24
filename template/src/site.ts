@@ -8,6 +8,7 @@ export const site = defineSite({
   socials: [],
   defaultTheme: "system",
   theme: {
+    logo: "/logo.png",
     nav: [{ text: "Docs", link: "/docs" }],
   },
 });

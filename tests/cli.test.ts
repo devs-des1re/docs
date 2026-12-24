@@ -171,6 +171,14 @@ describe("init", () => {
     expect(existsSync(join(root, ".gitignore"))).toBe(true);
   });
 
+  it("adds the default logo unchanged", () => {
+    const logo = readFileSync(join(root, "public/logo.png"));
+
+    expect(logo.equals(readFileSync("template/public/logo.png"))).toBe(true);
+    expect(read("src/site.ts")).toContain('logo: "/logo.png"');
+    expect(read("krate.config.ts")).toContain('icon: "/logo.png"');
+  });
+
   it("never overwrites files or versions", () => {
     writeFileSync(join(root, "src/site.ts"), "mine");
     writeFileSync(
