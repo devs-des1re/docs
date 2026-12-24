@@ -3,6 +3,7 @@ import HeroBlock from "./components/blocks/HeroBlock";
 import Shell from "./components/blocks/Shell";
 import { fontHost, fontUrl, prePaint } from "./lib/head";
 import { websiteData } from "./lib/structured-data";
+import { translateSite } from "./lib/translate";
 import type { Feature, Hero, Site } from "./types";
 
 type HomeProps = {
@@ -21,10 +22,9 @@ export default function Home({
   children,
 }: HomeProps) {
   const defaultMode = site.defaultTheme || "system";
-  const oldVersions = (site.versions?.versions || []).filter(
-    (version) => version !== site.versions?.current,
-  );
-  const options = site.theme.locales?.[locale || ""] || site.theme;
+  const translated = translateSite(site, locale);
+  const { options, oldVersions } = translated;
+  const cards = translated.features(features);
   const font = fontUrl(options.fonts);
   const host = fontHost(options.fonts);
   const siteUrl = site.theme.url;
@@ -46,7 +46,7 @@ export default function Home({
       </Head>
       <Shell
         siteTitle={site.title}
-        home="/"
+        home={translated.home}
         routeBase="/"
         path="/"
         options={options}
@@ -58,8 +58,8 @@ export default function Home({
         docsUrl={site.home || "/docs/"}
       >
         <main class="docs-landing" id="content">
-          <HeroBlock hero={hero} />
-          {features && features.length > 0 && <Features items={features} />}
+          <HeroBlock hero={translated.hero(hero)} />
+          {cards && cards.length > 0 && <Features items={cards} />}
           {children}
         </main>
       </Shell>

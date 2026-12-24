@@ -118,6 +118,7 @@ export type LocaleOptions = {
   footer?: Footer;
   announcement?: Announcement;
   labels?: Partial<Labels>;
+  translated?: true | string[];
 };
 
 export type DocsThemeOptions = LocaleOptions & {

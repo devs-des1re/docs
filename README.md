@@ -65,7 +65,7 @@ export const site = defineSite({
 });
 ```
 
-Pass `site.theme` to `docsTheme`, and `site` to the `Home` and `NotFound` pages from `@devs-des1re/docs/home` and `@devs-des1re/docs/not-found`. Give those pages a `locale` to show them in another language.
+Pass `site.theme` to `docsTheme`, and `site` to the `Home` and `NotFound` pages from `@devs-des1re/docs/home` and `@devs-des1re/docs/not-found`. Give those pages a `locale` to show them in another language, for example in `src/pages/fr/index.tsx`.
 
 | Option         | Default  | What it does                                            |
 | -------------- | -------- | ------------------------------------------------------- |
@@ -202,7 +202,13 @@ locales: {
 },
 ```
 
-A language uses the main options for anything it leaves out. Links to pages are sent to the right language and version for you.
+A language uses the main options for anything it leaves out. On docs pages, links are sent to the right language and version for you.
+
+The home and 404 pages cannot see which docs pages are translated, so list them under the language. Links to any other page keep the main language.
+
+| Option       | Default | What it does                                                                                  |
+| ------------ | ------- | --------------------------------------------------------------------------------------------- |
+| `translated` | none    | Pages that exist in this language, like `["/docs", "/docs/guide"]`, or `true` for all of them |
 
 | Label            | Default                                                   | Where it shows                                    |
 | ---------------- | --------------------------------------------------------- | ------------------------------------------------- |
