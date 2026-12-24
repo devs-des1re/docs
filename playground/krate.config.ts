@@ -29,7 +29,7 @@ export default defineConfig({
       links: site.socials,
       editLink: {
         pattern:
-          "https://github.com/devs-des1re/docs/edit/dev/playground/:path",
+          "https://github.com/devs-des1re/docs/edit/main/playground/:path",
       },
       theme: docsTheme(site.theme),
     }),

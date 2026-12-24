@@ -40,14 +40,14 @@ Use `npm run format` to fix formatting. The tests need an internet connection, b
 
 ## Pull requests
 
-- Branch from `dev` and open the pull request against `dev`.
+- Branch from `main` and open the pull request against `main`.
 - Start every bug fix with a test that fails without it.
 - Follow [Conventional Commits](https://www.conventionalcommits.org), for example `fix: keep the menu open on small screens`.
 - Describe new options in the README. A test fails if one is missing.
 
 ## Releases
 
-Maintainers release from `dev`:
+Maintainers release from `main`:
 
 ```bash
 npm version minor -m "chore: release v%s"

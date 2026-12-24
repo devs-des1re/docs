@@ -46,7 +46,7 @@ describe("built playground", () => {
     const html = page("getting-started/");
 
     expect(html).toContain(
-      "/edit/dev/playground/src/content/docs/getting-started.md",
+      "/edit/main/playground/src/content/docs/getting-started.md",
     );
     expect(html).toMatch(/Last updated[\s\S]{0,80}\d{1,2} \w+ \d{4}/);
   });

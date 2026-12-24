@@ -1,7 +1,7 @@
 # @devs-des1re/docs
 
 [![npm](https://img.shields.io/npm/v/@devs-des1re/docs)](https://www.npmjs.com/package/@devs-des1re/docs)
-[![CI](https://img.shields.io/github/actions/workflow/status/devs-des1re/docs/ci.yml?branch=dev&label=CI)](https://github.com/devs-des1re/docs/actions/workflows/ci.yml)
+[![CI](https://img.shields.io/github/actions/workflow/status/devs-des1re/docs/ci.yml?branch=main&label=CI)](https://github.com/devs-des1re/docs/actions/workflows/ci.yml)
 [![License](https://img.shields.io/github/license/devs-des1re/docs)](LICENSE)
 
 A docs theme for [Krate](https://krate.js.org) with a floating navbar, light and dark modes, versions, languages, search and full control over how it looks.
