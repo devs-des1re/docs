@@ -990,9 +990,22 @@ input[data-ka="x"]:not(:checked) ~ .docs-menu {
 }
 
 .docs-content blockquote {
-  padding-left: var(--space-md);
-  border-left: 2px solid var(--color-line);
+  position: relative;
+  padding-left: 1.15rem;
   color: var(--color-muted);
+}
+
+.docs-content blockquote::before {
+  content: "";
+  position: absolute;
+  inset: 0.2rem auto 0.2rem 0;
+  width: 0.25rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-line);
+}
+
+.docs-content blockquote > :last-child {
+  margin-bottom: 0;
 }
 
 .docs-content .table-wrap {
