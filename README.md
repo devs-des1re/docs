@@ -1,10 +1,14 @@
 # @devs-des1re/docs
 
+[![npm](https://img.shields.io/npm/v/@devs-des1re/docs)](https://www.npmjs.com/package/@devs-des1re/docs)
+[![CI](https://img.shields.io/github/actions/workflow/status/devs-des1re/docs/ci.yml?branch=dev&label=CI)](https://github.com/devs-des1re/docs/actions/workflows/ci.yml)
+[![License](https://img.shields.io/github/license/devs-des1re/docs)](LICENSE)
+
 A docs theme for [Krate](https://krate.js.org) with a floating navbar, light and dark modes, versions, languages, search and full control over how it looks.
 
-It is in early development and has not been released yet.
-
 ## Get started
+
+You need Node 22 or newer.
 
 ```bash
 npx @devs-des1re/docs init my-docs
@@ -18,6 +22,12 @@ npm run dev
 Write pages as Markdown in `src/content/docs`. Change the name, links and theme in `src/site.ts`.
 
 ## Add it to an existing Krate site
+
+```bash
+npm install @devs-des1re/docs
+```
+
+Then use the theme in `krate.config.ts`:
 
 ```ts
 import { defineConfig, docs } from "@krate/core";
@@ -261,7 +271,7 @@ npm install
 npm run dev
 ```
 
-This serves the playground, a small docs site that uses the theme from source.
+This serves the playground, a small docs site that uses the theme from source. See [CONTRIBUTING.md](CONTRIBUTING.md) for the checks and how to propose a change, and the [security policy](SECURITY.md) to report a vulnerability.
 
 ## License
 
