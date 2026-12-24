@@ -1,0 +1,26 @@
+name: Feature request
+description: Suggest a new option or an improvement to the theme or its commands.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to do?
+      description: Describe the problem or the result you want, not only the option you have in mind.
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed solution
+      description: How should it work? An example of the options or a sketch of the result helps.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives
+      description: Anything you tried instead, such as setting a token or ejecting a part.
+    validations:
+      required: false

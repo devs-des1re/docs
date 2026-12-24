@@ -1,0 +1,61 @@
+name: Bug report
+description: Report something that looks wrong, does not work or fails to build.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: Remove tokens and other secrets from everything you paste here.
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe the problem and what you expected instead. Screenshots help if something looks wrong.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      description: The steps that show the problem, or a link to a public repository or site.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Theme version
+      description: Run npm ls @devs-des1re/docs to find it.
+      placeholder: 0.1.0
+    validations:
+      required: true
+  - type: input
+    id: krate
+    attributes:
+      label: Krate version
+      description: Run npm ls @krate/core to find it.
+      placeholder: 0.6.0
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: The browser and device for a visual problem, or the Node version and operating system for a build problem.
+    validations:
+      required: false
+  - type: textarea
+    id: config
+    attributes:
+      label: Site options
+      description: The relevant part of src/site.ts or krate.config.ts.
+      render: ts
+    validations:
+      required: false
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant log output
+      description: Any errors from the terminal or the browser console.
+      render: text
+    validations:
+      required: false

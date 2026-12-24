@@ -1,0 +1,20 @@
+name: Question
+description: Ask how to set up the theme, change an option or replace a part.
+title: "[Question]: "
+labels: ["question"]
+body:
+  - type: textarea
+    id: question
+    attributes:
+      label: Your question
+      description: What would you like to know? Mention what you have already read or tried.
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Relevant code
+      description: Paste the relevant part if your question is about a specific setup. Remove any secrets first.
+      render: ts
+    validations:
+      required: false
