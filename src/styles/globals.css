@@ -50,6 +50,7 @@
   --space-md: 1rem;
   --space-lg: 1.5rem;
   --space-xl: 2.5rem;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --docs-width: 86rem;
   --docs-content-width: 46rem;
   --docs-sidebar-width: 15rem;
@@ -86,6 +87,12 @@
   --krate-shadow-xs: 0 0 transparent;
   --krate-shadow-md: 0 0 transparent;
   --krate-hairline: inset 0 1px 0 var(--color-edge);
+}
+
+@property --docs-menu-turn {
+  syntax: "<angle>";
+  inherits: true;
+  initial-value: 0deg;
 }
 
 :root[data-theme="light"] {
@@ -372,26 +379,66 @@ body {
   color: var(--color-text);
 }
 
-.docs-shell .docs-menu-panel {
-  top: calc(100% + 0.9rem);
+.docs-menu-trigger > span {
+  font-weight: 500;
+}
+
+.docs-menu {
+  transition: --docs-menu-turn 0.25s var(--ease-out);
+}
+
+input[data-ka="x"]:not(:checked) ~ .docs-menu {
+  --docs-menu-turn: 180deg;
+}
+
+.docs-menu-trigger > svg:last-child {
+  transform: rotate(var(--docs-menu-turn));
+}
+
+.docs-shell .docs-menu > :has(> .docs-menu-panel) {
+  display: contents;
+}
+
+.docs-shell .docs-menu .docs-menu-panel {
+  top: calc(100% + 1.1rem);
   right: 0;
   left: auto;
-  min-width: 11rem;
+  min-width: 12rem;
   max-height: 60vh;
   overflow-y: auto;
-  padding: var(--space-sm);
-  transform: none;
+  padding: 0.4rem;
+  transform: translateY(-0.5rem) scale(0.96);
+  transform-origin: top right;
   border-color: var(--color-line);
   border-radius: var(--radius-md);
   background: var(--color-card);
-  box-shadow:
-    inset 0 1px 0 var(--color-edge),
-    0 10px 30px var(--color-shadow);
+  box-shadow: 0 16px 40px var(--color-shadow);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.15s ease,
+    transform 0.15s ease,
+    visibility 0s 0.15s;
 }
 
 .docs-shell .docs-nav-menu .docs-menu-panel {
   right: auto;
   left: 0;
+  transform-origin: top left;
+}
+
+.docs-shell
+  input[data-ka="x"]:not(:checked)
+  ~ .docs-menu
+  > *
+  > .docs-menu-panel {
+  transform: none;
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity 0.2s ease,
+    transform 0.25s var(--ease-out),
+    visibility 0s;
 }
 
 .docs-shell .docs-menu-current {
@@ -402,7 +449,12 @@ body {
 .docs-menu-text {
   display: inline-flex;
   align-items: center;
-  gap: var(--space-sm);
+  gap: 0.65rem;
+}
+
+.docs-menu-text svg {
+  flex-shrink: 0;
+  font-size: 1.1rem;
 }
 
 .docs-menu-list {
@@ -418,10 +470,11 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: var(--space-md);
-  padding: 0.45rem 0.75rem;
-  border-radius: var(--radius-sm);
+  padding: 0.55rem 0.75rem;
+  border-radius: calc(var(--radius-md) - 0.4rem);
   color: var(--color-muted);
   font-size: 0.95rem;
+  font-weight: 500;
   transition:
     background-color 0.2s ease,
     color 0.2s ease;
@@ -433,8 +486,8 @@ body {
 }
 
 .docs-shell .docs-menu-link[data-active] {
+  background: var(--color-active);
   color: var(--color-text);
-  font-weight: 500;
 }
 
 .docs-drawer-switchers {

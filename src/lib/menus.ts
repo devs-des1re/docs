@@ -1,4 +1,4 @@
-import { closeOverlay } from "@krate/components";
+import { closeOverlay, type OverlayChange } from "@krate/components";
 
 export function dismissOutside(selector: string) {
   const close = (event: PointerEvent) => {
@@ -11,6 +11,25 @@ export function dismissOutside(selector: string) {
 
   document.addEventListener("pointerdown", close);
   return () => document.removeEventListener("pointerdown", close);
+}
+
+export function returnFocus() {
+  const restore = (event: Event) => {
+    if ((event as CustomEvent<OverlayChange>).detail.open) return;
+
+    const panel = document.activeElement?.closest("[data-ka=p]");
+    if (!panel || panel.closest("[data-kz]") !== event.target) return;
+
+    const modal = panel.getAttribute("aria-modal");
+    panel.removeAttribute("aria-modal");
+    document
+      .querySelector<HTMLElement>(`[data-ka=t][aria-controls="${panel.id}"]`)
+      ?.focus();
+    if (modal) panel.setAttribute("aria-modal", modal);
+  };
+
+  document.addEventListener("krateopenchange", restore, true);
+  return () => document.removeEventListener("krateopenchange", restore, true);
 }
 
 export function nameMenus(selector: string) {
