@@ -115,6 +115,7 @@ export default function Navbar(props: NavbarProps) {
           </Sheet.Title>
           <Sheet.Close class="docs-icon-button docs-drawer-close">
             <Icon name="mingcute:close-fill" aria-hidden="true" />
+            <span class="docs-hidden">{props.labels.close}</span>
           </Sheet.Close>
         </div>
         {props.links.length > 0 && (

@@ -42,3 +42,9 @@ export function nameMenus(selector: string) {
     menu.querySelector("[role=dialog]")?.setAttribute("aria-label", label);
   });
 }
+
+export function nameButtons(selector: string) {
+  document.querySelectorAll(selector).forEach((button) => {
+    button.setAttribute("aria-label", (button.textContent || "").trim());
+  });
+}

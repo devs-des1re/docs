@@ -1,3 +1,4 @@
+import { socialName } from "../../lib/social-name";
 import type { LayoutProps } from "../../types";
 
 export default function SocialLinks({
@@ -13,10 +14,7 @@ export default function SocialLinks({
           href={item.url}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label={(item.icon || "")
-            .split(":")
-            .pop()!
-            .replace(/-(fill|line)$/, "")}
+          aria-label={socialName(item)}
         >
           <Icon name={item.icon || "mingcute:link-fill"} aria-hidden="true" />
         </a>
