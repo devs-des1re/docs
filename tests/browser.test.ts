@@ -245,6 +245,30 @@ describe("contents list", () => {
   }, 30_000);
 });
 
+describe("sidebar sections", () => {
+  it("folds and unfolds the pages inside", async () => {
+    const { page, close } = await site.visit(WRITING);
+    const row = page.locator(".docs-side .docs-sidebar-row", {
+      has: page.locator("summary"),
+    });
+    const child = page.locator(".docs-side .docs-sidebar-body a").first();
+
+    expect(await child.isVisible()).toBe(true);
+    await row.locator("summary").click();
+    await expect.poll(() => child.isVisible()).toBe(false);
+
+    await row.locator("a").evaluate((link) => {
+      const heading = document.createElement("span");
+      heading.className = "docs-sidebar-heading";
+      heading.textContent = link.textContent;
+      link.replaceWith(heading);
+    });
+    await row.click({ position: { x: 20, y: 15 } });
+    await expect.poll(() => child.isVisible()).toBe(true);
+    await close();
+  }, 30_000);
+});
+
 describe("mobile dropdowns", () => {
   it("folds versions and languages until asked", async () => {
     const { page, close } = await site.visit(WRITING, PHONE);

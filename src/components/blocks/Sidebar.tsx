@@ -46,11 +46,13 @@ function SidebarItem({
         )}
       </div>
       {children.length > 0 && (
-        <ul class="docs-sidebar-list">
-          {children.map((child) => (
-            <SidebarItem item={child} toggle={toggle} />
-          ))}
-        </ul>
+        <div class="docs-sidebar-body">
+          <ul class="docs-sidebar-list">
+            {children.map((child) => (
+              <SidebarItem item={child} toggle={toggle} />
+            ))}
+          </ul>
+        </div>
       )}
     </li>
   );
