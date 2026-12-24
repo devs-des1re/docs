@@ -13,9 +13,11 @@ export default function Toc({ items, label, levels }: TocProps) {
     <aside class="docs-toc">
       <nav aria-label={label}>
         <p class="docs-toc-label">{label}</p>
-        <TocLinks items={items} levels={levels} />
+        <div class="docs-toc-track">
+          <TocLinks items={items} levels={levels} />
+          <TocTracker />
+        </div>
       </nav>
-      <TocTracker />
     </aside>
   );
 }
