@@ -1,5 +1,6 @@
 import { Popover } from "@krate/components";
-import type { Labels, LayoutProps } from "../../types";
+import type { Labels, LayoutProps, MenuItem } from "../../types";
+import Disclosure from "../ui/Disclosure";
 import MenuLinks from "../ui/MenuLinks";
 
 type SwitchersProps = {
@@ -7,17 +8,19 @@ type SwitchersProps = {
   labels: Labels;
 };
 
+function currentLabel(items: MenuItem[], code?: string) {
+  return items.find((item) => item.code === code)?.label || code;
+}
+
 function VersionSwitcher({ i18n, labels }: SwitchersProps) {
   const items = i18n?.versions || [];
   if (items.length < 2) return null;
-
-  const label = items.find((item) => item.code === i18n?.version)?.label;
 
   return (
     <Popover id="docs-version" class="docs-menu" label={labels.version}>
       <Popover.Trigger class="docs-menu-trigger" value="version">
         <span class="docs-hidden">{labels.version}</span>
-        <span>{label || i18n?.version}</span>
+        <span>{currentLabel(items, i18n?.version)}</span>
         <Icon name="mingcute:down-line" aria-hidden="true" />
       </Popover.Trigger>
       <Popover.Content class="docs-menu-panel" value="version">
@@ -61,16 +64,24 @@ export function DrawerSwitchers({ i18n, labels }: SwitchersProps) {
   return (
     <div class="docs-drawer-switchers">
       {versions.length > 1 && (
-        <nav aria-label={labels.version}>
-          <p class="docs-menu-label">{labels.version}</p>
-          <MenuLinks items={versions} current={i18n?.version} />
-        </nav>
+        <Disclosure
+          label={labels.version}
+          value={currentLabel(versions, i18n?.version)}
+        >
+          <nav aria-label={labels.version}>
+            <MenuLinks items={versions} current={i18n?.version} />
+          </nav>
+        </Disclosure>
       )}
       {locales.length > 1 && (
-        <nav aria-label={labels.language}>
-          <p class="docs-menu-label">{labels.language}</p>
-          <MenuLinks items={locales} current={i18n?.locale} languages />
-        </nav>
+        <Disclosure
+          label={labels.language}
+          value={currentLabel(locales, i18n?.locale)}
+        >
+          <nav aria-label={labels.language}>
+            <MenuLinks items={locales} current={i18n?.locale} languages />
+          </nav>
+        </Disclosure>
       )}
     </div>
   );
