@@ -189,3 +189,53 @@ describe("init", () => {
     expect(manifest.dependencies["@devs-des1re/docs"]).toBeDefined();
   });
 });
+
+describe("useLayout with comments", () => {
+  it("skips calls inside comments", () => {
+    expect(
+      useLayout(
+        "// docsTheme(x)\ndocs({ theme: docsTheme(site.theme) })",
+        LAYOUT,
+      ),
+    ).toBe(
+      `// docsTheme(x)\ndocs({ theme: docsTheme(site.theme, { layout: "${LAYOUT}" }) })`,
+    );
+  });
+
+  it("reads past comments inside the call", () => {
+    expect(
+      useLayout("docsTheme(\n  { a: 1 }, // don't, (change)\n)", LAYOUT),
+    ).toBe(
+      `docsTheme(\n  { a: 1 }, { layout: "${LAYOUT}" } // don't, (change)\n)`,
+    );
+  });
+});
+
+describe("eject in an edited project", () => {
+  it("leaves imports of your own files alone", () => {
+    const site = createFixture("eject-own");
+    const path = "src/theme/components/blocks/Pagination.tsx";
+    const own =
+      'import Mine from "./Mine";\nimport { a } from "../../../helpers";\nimport { b } from "../../lib/options";\n';
+    eject(site.root, "Pagination");
+    site.write("src/theme/lib/options.ts", "export const b = 1;\n");
+    site.write(path, own + site.read(path));
+    eject(site.root, "Toc");
+
+    expect(site.read(path).startsWith(own)).toBe(true);
+  });
+
+  it("updates pages and parts that use single quotes", () => {
+    const site = createFixture("eject-quotes");
+    const single = (path: string) =>
+      site.write(path, site.read(path).replaceAll('"', "'"));
+    single("src/pages/index.tsx");
+    eject(site.root, "Pagination");
+    single(LAYOUT);
+    eject(site.root, "Navbar");
+
+    expect(site.exists("src/theme/home.tsx")).toBe(true);
+    expect(site.read("src/pages/index.tsx")).toContain("'../theme/home'");
+    expect(site.read(LAYOUT)).toContain("'./components/blocks/Shell'");
+  });
+});

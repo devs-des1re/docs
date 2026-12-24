@@ -1,16 +1,23 @@
+const TOKENS =
+  /\/\/[^\n]*|\/\*[\s\S]*?\*\/|"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'|`(?:\\[\s\S]|[^`\\])*`/g;
+
+function withoutComments(code: string) {
+  return code.replace(TOKENS, (token) =>
+    token.startsWith("/") ? " ".repeat(token.length) : token,
+  );
+}
+
+function withoutStrings(code: string) {
+  return code.replace(TOKENS, (token) => "_".repeat(token.length));
+}
+
 function closingParen(code: string, start: number) {
   let depth = 0;
-  let quote = "";
 
   for (let index = start; index < code.length; index++) {
     const char = code[index];
 
-    if (quote) {
-      if (char === "\\") index++;
-      else if (char === quote) quote = "";
-    } else if (char === '"' || char === "'" || char === "`") {
-      quote = char;
-    } else if ("([{".includes(char)) {
+    if ("([{".includes(char)) {
       depth++;
     } else if (")]}".includes(char)) {
       depth--;
@@ -25,19 +32,20 @@ function closingParen(code: string, start: number) {
 }
 
 export function useLayout(code: string, layout: string) {
-  if (code.includes(`"${layout}"`)) return code;
+  const live = withoutComments(code);
+  if (live.includes(`"${layout}"`) || live.includes(`'${layout}'`)) return code;
 
-  const call = /\bdocsTheme\(/.exec(code);
+  const masked = withoutStrings(live);
+  const call = /\bdocsTheme\(/.exec(masked);
   if (!call) return undefined;
 
-  const open = call.index + call[0].length - 1;
-  const close = closingParen(code, open);
+  const open = call.index + call[0].length;
+  const close = closingParen(masked, open - 1);
   if (close < 0) return undefined;
 
-  const options = code
-    .slice(open + 1, close)
-    .trim()
-    .replace(/,$/, "");
+  const options = masked.slice(open, close).trimEnd();
+  const end = open + options.replace(/,$/, "").length;
+  const added = `${options ? "" : "{}"}, { layout: "${layout}" }`;
 
-  return `${code.slice(0, open)}(${options || "{}"}, { layout: "${layout}" })${code.slice(close + 1)}`;
+  return code.slice(0, end) + added + code.slice(open + options.length);
 }

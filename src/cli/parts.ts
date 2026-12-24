@@ -1,4 +1,4 @@
-import { globSync, readFileSync } from "node:fs";
+import { existsSync, globSync, readFileSync } from "node:fs";
 import { basename, dirname, join, posix } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -6,7 +6,7 @@ export const PACKAGE = "@devs-des1re/docs";
 export const PACKAGE_ROOT = fileURLToPath(new URL("../../", import.meta.url));
 
 const SOURCE = join(PACKAGE_ROOT, "src");
-const IMPORT = /((?:from|import)\s+)"([^"]+)"/g;
+const IMPORT = /((?:from|import)\s+)(["'])([^"']+)\2/g;
 const STYLES = "styles/globals.css";
 
 export type Parts = Map<string, string>;
@@ -54,7 +54,7 @@ function resolveImport(from: string, specifier: string) {
 
 export function importsOf(file: string, code: string) {
   return [...code.matchAll(IMPORT)]
-    .map(([, , specifier]) => resolveImport(file, specifier))
+    .map(([, , , specifier]) => resolveImport(file, specifier))
     .filter((id) => id !== undefined);
 }
 
@@ -70,17 +70,37 @@ export function withParents(parts: Parts, file: string) {
   return [...found];
 }
 
-export function relink(file: string, code: string, ejected: Set<string>) {
-  return code.replace(IMPORT, (match, keyword: string, specifier: string) => {
-    const id = resolveImport(file, specifier);
-    if (id === undefined) return match;
+function isPackageModule(id: string) {
+  if (id.startsWith("..")) return false;
+  return (
+    id === STYLES ||
+    [".ts", ".tsx"].some((extension) =>
+      existsSync(join(SOURCE, id + extension)),
+    )
+  );
+}
 
-    if (ejected.has(id)) {
+export function relink(
+  file: string,
+  code: string,
+  ejected: Set<string>,
+  local = ejected,
+) {
+  return code.replace(
+    IMPORT,
+    (match, keyword: string, quote: string, specifier: string) => {
+      const id = resolveImport(file, specifier);
+      if (id === undefined) return match;
+
+      if (specifier.startsWith(".")) {
+        if (local.has(id) || !isPackageModule(id)) return match;
+        const exported = id === STYLES ? "globals.css" : id;
+        return `${keyword}${quote}${PACKAGE}/${exported}${quote}`;
+      }
+      if (!ejected.has(id)) return match;
+
       const path = posix.relative(dirname(file), id);
-      return `${keyword}"${path.startsWith(".") ? path : `./${path}`}"`;
-    }
-
-    const exported = id === STYLES ? "globals.css" : id;
-    return `${keyword}"${PACKAGE}/${exported}"`;
-  });
+      return `${keyword}${quote}${path.startsWith(".") ? path : `./${path}`}${quote}`;
+    },
+  );
 }

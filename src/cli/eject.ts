@@ -22,6 +22,10 @@ const TARGET = "src/theme";
 const CONFIG = "krate.config.ts";
 const PAGES = ["home", "not-found"];
 
+function pageImport(name: string) {
+  return new RegExp(`(["'])${PACKAGE}/${name}\\1`);
+}
+
 function readPages(root: string) {
   return globSync("src/pages/**/*.tsx", { cwd: root }).map((path) => ({
     path,
@@ -54,7 +58,7 @@ function connectPages(root: string, ejected: Set<string>) {
         "\\",
         "/",
       );
-      updated = updated.replace(`"${PACKAGE}/${name}"`, `"${link}"`);
+      updated = updated.replace(pageImport(name), `$1${link}$1`);
     }
 
     if (updated !== code) {
@@ -79,7 +83,7 @@ export function eject(root: string, name = "") {
   const isUsed = (part: string) =>
     part === file ||
     !PAGES.includes(moduleId(part)) ||
-    pages.some(({ code }) => code.includes(`"${PACKAGE}/${moduleId(part)}"`));
+    pages.some(({ code }) => pageImport(moduleId(part)).test(code));
 
   const added: string[] = [];
   for (const part of withParents(parts, file).filter(isUsed)) {
@@ -95,11 +99,16 @@ export function eject(root: string, name = "") {
     existsSync(join(root, TARGET, part)),
   );
   const ejected = new Set(owned.map(moduleId));
+  const local = new Set(
+    globSync("**/*.{ts,tsx,css}", { cwd: join(root, TARGET) }).map((path) =>
+      moduleId(path.replaceAll("\\", "/")),
+    ),
+  );
 
   for (const part of owned.filter((path) => path.endsWith(".tsx"))) {
     const path = join(root, TARGET, part);
     const code = readFileSync(path, "utf8");
-    const linked = relink(part, code, ejected);
+    const linked = relink(part, code, ejected, local);
     if (linked !== code) writeFileSync(path, linked);
   }
 
