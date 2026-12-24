@@ -568,9 +568,25 @@ input[data-ka="x"]:not(:checked) ~ .docs-menu {
   height: 1.25rem;
 }
 
-:root[data-theme="light"] .docs-theme-toggle svg:first-child,
+.docs-theme-toggle {
+  display: inline-grid;
+}
+
+.docs-theme-toggle svg {
+  grid-area: 1 / 1;
+  transition:
+    opacity 0.3s ease,
+    transform 0.5s var(--ease-out);
+}
+
+:root[data-theme="light"] .docs-theme-toggle svg:first-child {
+  transform: rotate(90deg) scale(0.4);
+  opacity: 0;
+}
+
 :root:not([data-theme="light"]) .docs-theme-toggle svg:last-child {
-  display: none;
+  transform: rotate(-90deg) scale(0.4);
+  opacity: 0;
 }
 
 .krate-sheet-content.docs-drawer-panel {

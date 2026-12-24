@@ -58,14 +58,23 @@ export function watchColorMode(key: string, fallback: ColorMode) {
   prefersDark().addEventListener("change", () => apply(resolve(key, fallback)));
 }
 
-export function toggleColorMode(key: string) {
-  const mode =
-    document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+function crossFade(update: () => void) {
+  const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  apply(mode);
-  try {
-    localStorage.setItem(key, mode);
-  } catch {
-    return;
-  }
+  if (still || !document.startViewTransition) update();
+  else document.startViewTransition(update);
+}
+
+export function toggleColorMode(key: string) {
+  crossFade(() => {
+    const mode =
+      document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+
+    apply(mode);
+    try {
+      localStorage.setItem(key, mode);
+    } catch {
+      return;
+    }
+  });
 }

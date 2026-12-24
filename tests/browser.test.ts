@@ -126,7 +126,7 @@ describe("colour mode", () => {
 
     expect(await theme(page)).toBe("light");
     await page.locator(".docs-theme-toggle").click();
-    expect(await theme(page)).toBe("dark");
+    await expect.poll(() => theme(page)).toBe("dark");
     await page.reload();
     expect(await theme(page)).toBe("dark");
     await close();
@@ -136,6 +136,7 @@ describe("colour mode", () => {
     const { page, close } = await site.visit(WRITING, { colorScheme: "dark" });
 
     await page.locator(".docs-theme-toggle").click();
+    await expect.poll(() => theme(page)).toBe("light");
     await page.locator(".docs-side a", { hasText: "Getting started" }).click();
     await page.waitForURL("**/docs/getting-started/");
     await page.waitForTimeout(300);
