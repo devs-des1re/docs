@@ -1572,7 +1572,10 @@ input[data-ka="x"]:not(:checked) ~ .docs-menu {
 
 .docs-shell .docs-cta {
   display: none;
+  height: 2.75rem;
   margin-left: var(--space-xs);
+  padding: 0 1.35rem;
+  font-size: 0.95rem;
   white-space: nowrap;
 }
 
