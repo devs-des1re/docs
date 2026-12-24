@@ -222,6 +222,52 @@ describe("menus", () => {
   }, 30_000);
 });
 
+describe("contents list", () => {
+  it("marks the section being read and those in view", async () => {
+    const { page, close } = await site.visit(WRITING);
+    const current = page.locator(".docs-toc [aria-current]");
+    const offset = () =>
+      page
+        .locator(".docs-toc-thumb")
+        .evaluate((thumb: SVGPathElement) => thumb.style.strokeDashoffset);
+
+    await expect.poll(offset).toBe("0");
+    expect(await current.textContent()).toBe("Frontmatter");
+    await page.locator("#tables").evaluate((heading) => {
+      window.scrollTo(0, heading.getBoundingClientRect().top - 100);
+    });
+    await expect.poll(() => current.textContent()).toBe("Tables");
+    await expect.poll(offset).not.toBe("0");
+    expect(
+      await page.locator(".docs-toc [data-visible]").count(),
+    ).toBeGreaterThan(0);
+    await close();
+  }, 30_000);
+});
+
+describe("mobile dropdowns", () => {
+  it("folds versions and languages until asked", async () => {
+    const { page, close } = await site.visit(WRITING, PHONE);
+    const version = page.locator(".docs-drawer-switchers a", { hasText: "v1" });
+
+    await page.locator(".docs-menu-button:visible").click();
+    expect(await version.isVisible()).toBe(false);
+    await page.locator(".docs-drawer-switchers summary").first().click();
+    await expect.poll(() => version.isVisible()).toBe(true);
+    await close();
+  }, 30_000);
+
+  it("opens the contents menu", async () => {
+    const { page, close } = await site.visit(WRITING, PHONE);
+    const link = page.locator(".docs-toc-menu a").first();
+
+    expect(await link.isVisible()).toBe(false);
+    await page.locator(".docs-toc-menu summary").click();
+    await expect.poll(() => link.isVisible()).toBe(true);
+    await close();
+  }, 30_000);
+});
+
 describe("announcement", () => {
   it("stays hidden once dismissed", async () => {
     const { page, close } = await site.visit(WRITING);
