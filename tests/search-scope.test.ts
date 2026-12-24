@@ -41,3 +41,24 @@ describe("search scope", () => {
     ]);
   });
 });
+
+describe("search limit", () => {
+  it("looks further when the old version fills the first results", async () => {
+    const urls = [
+      ...Array.from({ length: 40 }, (_, index) => `/docs/v1/${index}/`),
+      "/docs/a/",
+    ];
+    const api = {
+      search: vi.fn(async (_: string, options?: { limit?: number }) =>
+        urls.slice(0, options?.limit).map((href) => ({ href })),
+      ),
+    };
+    const search = api.search;
+    vi.stubGlobal("location", { pathname: "/docs/a/" });
+    vi.stubGlobal("window", { __krateSearch: api, addEventListener: vi.fn() });
+    scopeSearch("/docs", ["v1"]);
+
+    expect(await api.search("x", { limit: 8 })).toEqual([{ href: "/docs/a/" }]);
+    expect(search.mock.calls.length).toBeLessThan(5);
+  });
+});

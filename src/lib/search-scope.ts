@@ -30,17 +30,23 @@ export function scopeSearch(base: string, oldVersions: string[]) {
     api.scoped = true;
     api.search = async (query, options) => {
       const limit = options?.limit || api.maxResults || DEFAULT_LIMIT;
-      const results = await search(query, {
-        limit: limit * (oldVersions.length + 1),
-      });
       const current = versionOf(location.pathname, base, oldVersions);
+      let size = limit * (oldVersions.length + 1);
+      let seen = -1;
 
-      return results
-        .filter((item) => {
+      while (true) {
+        const results = await search(query, { limit: size });
+        const matches = results.filter((item) => {
           const url = item.href || item.path || item.url || "";
           return versionOf(url, base, oldVersions) === current;
-        })
-        .slice(0, limit);
+        });
+        if (matches.length >= limit || results.length <= seen) {
+          return matches.slice(0, limit);
+        }
+
+        seen = results.length;
+        size *= 4;
+      }
     };
   };
 
