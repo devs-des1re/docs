@@ -117,8 +117,8 @@ export function themeCss(options: DocsThemeOptions) {
       "--light-mask": light.grain === false ? "none" : undefined,
       ...prefixed("radius", options.radius),
       ...Object.fromEntries(widths),
-      ...options.tokens,
     }),
+    rule("html:root:root", { ...options.tokens }),
     rule('html:root:not([data-theme="light"])', {
       "--color-light": lightColor.dark,
       ...colors(options.colors?.dark),
